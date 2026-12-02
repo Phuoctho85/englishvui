@@ -1,0 +1,5 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Chừa chỗ tai thỏ / thanh trạng thái khi chạy toàn màn hình trên điện thoại */
+body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
