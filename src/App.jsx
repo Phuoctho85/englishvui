@@ -499,30 +499,16 @@ export default function App() {
   const [rate, setRate] = useState(kids ? 0.7 : 1);
   const [burst, setBurst] = useState(0);
   const [toast, setToast] = useState(null);
-  // Cài thành app máy tính qua Claude desktop; ngoài Claude thì window.claude không có và nút bị ẩn.
-  const [desk, setDesk] = useState(null);
-  const [inst, setInst] = useState(null);
+  // PWA: Chrome/Edge trên Android và laptop báo có thể cài thì hiện nút "Cài app"
+  const [pwa, setPwa] = useState(null);
   useEffect(() => {
-    let on = true;
-    window.claude?.use?.('desktop').then(async d => {
-      if (!on || !d?.install || d.fs) return; // d.fs có nghĩa là đang chạy bên trong app rồi
-      setDesk(d); setInst(await d.install.state());
-    }).catch(() => {});
-    // Bản web (PWA): Chrome/Edge trên Android và laptop báo có thể cài
     const onPrompt = e => { e.preventDefault(); setPwa(e); };
     const onInstalled = () => setPwa(null);
     window.addEventListener('beforeinstallprompt', onPrompt);
     window.addEventListener('appinstalled', onInstalled);
-    return () => { on = false; window.removeEventListener('beforeinstallprompt', onPrompt); window.removeEventListener('appinstalled', onInstalled); };
+    return () => { window.removeEventListener('beforeinstallprompt', onPrompt); window.removeEventListener('appinstalled', onInstalled); };
   }, []);
-  const [pwa, setPwa] = useState(null);
-  const installApp = async () => {
-    try {
-      if (pwa) { await pwa.prompt(); setPwa(null); return; }
-      if (inst === 'installed') return desk.install.open?.();
-      await desk.install.request(); setInst(await desk.install.state());
-    } catch { /* người dùng hủy cài đặt */ }
-  };
+  const installApp = () => { pwa.prompt().catch(() => {}); setPwa(null); };
   const earned = useRef(new Set(BADGES.filter(b => b.ok(prog)).map(b => b.id)));
 
   useEffect(() => { try { localStorage.setItem('ev-progress', JSON.stringify(prog)); } catch { /* bộ nhớ bị chặn: vẫn chạy bình thường */ } }, [prog]);
@@ -564,9 +550,9 @@ export default function App() {
             <span className="inline-flex items-center gap-1" title="Chuỗi ngày học"><Flame size={18} className={kids ? 'text-orange-200' : 'text-orange-500'} />{streakAlive ? prog.streak : 0} ngày</span>
             <span className="hidden sm:inline">Lv. {level}</span>
           </div>
-          {(pwa || inst === 'available' || (inst === 'installed' && desk?.install.open)) && (
+          {pwa && (
             <button onClick={installApp} className={`inline-flex items-center gap-1 px-3 py-1.5 text-sm font-semibold min-h-[36px] ${kids ? 'rounded-full bg-orange-400 text-white shadow-[0_3px_0_#c2410c]' : 'rounded-lg bg-blue-600 text-white hover:bg-blue-700'}`}>
-              <Download size={16} />{!pwa && inst === 'installed' ? 'Mở app' : 'Cài app'}
+              <Download size={16} />Cài app
             </button>
           )}
           <div className={`flex p-1 ${kids ? 'bg-sky-600/40 rounded-full' : 'bg-slate-100 rounded-lg'}`} role="radiogroup" aria-label="Chế độ học">
