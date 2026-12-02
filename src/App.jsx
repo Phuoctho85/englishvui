@@ -572,7 +572,7 @@ export default function App() {
         </nav>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-6 grid lg:grid-cols-[240px_minmax(0,1fr)] gap-6">
+      <main className="max-w-5xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6">
         <aside className="space-y-4">
           <div>
             <p className="text-sm font-semibold opacity-60 mb-2">{kids ? 'Chủ đề' : 'Ngữ cảnh'}</p>
