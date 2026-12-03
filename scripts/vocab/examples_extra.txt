@@ -127,3 +127,7 @@ superstar|He became a superstar at twenty.|Anh ấy trở thành siêu sao lúc 
 text message|I sent her a text message.|Tôi đã gửi cho cô ấy một tin nhắn.
 envelope|Put the letter in the envelope.|Hãy cho lá thư vào phong bì.
 especially|I love fruit, especially mangoes.|Tôi thích trái cây, đặc biệt là xoài.
+bottle|She drinks a bottle of water every day.|Mỗi ngày cô ấy uống một chai nước.
+man|That man is my teacher.|Người đàn ông đó là thầy giáo của tôi.
+chicken|We had chicken and rice for lunch.|Chúng tôi ăn cơm gà vào bữa trưa.
+knife|Be careful with that sharp knife.|Cẩn thận với con dao sắc đó.

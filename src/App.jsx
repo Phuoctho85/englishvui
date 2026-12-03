@@ -652,7 +652,12 @@ function Learner({ me, open, onOpen, profiles }) {
   const [topicId, setTopicId] = useState(topics[0].id);
   const topic = topics.find(x => x.id === topicId) || topics[0];
   // Từ nhập có sẵn lv (theo CEFR-J); 16 chủ đề tự soạn chưa có thì chia theo vị trí: 8 từ đầu Dễ, 6 Vừa, 6 Khó
-  const byLv = useMemo(() => LEVELS.map((_, k) => topic.words.filter((w, i) => (w.lv ?? (i < 8 ? 0 : i < 14 ? 1 : 2)) === k)), [topic]);
+  const byLv = useMemo(() => {
+    const g = LEVELS.map((_, k) => topic.words.filter((w, i) => (w.lv ?? (i < 8 ? 0 : i < 14 ? 1 : 2)) === k));
+    // Cấp dưới 4 từ thì gộp vào cấp dễ hơn: trò chơi cần ít nhất 4 từ để có đáp án nhiễu
+    for (let k = 1; k < g.length; k++) if (g[k].length && g[k].length < 4) { g[k - 1] = [...g[k - 1], ...g[k]]; g[k] = []; }
+    return g;
+  }, [topic]);
   const lvl = byLv[prog.lvl || 0].length ? prog.lvl || 0 : byLv.findIndex(x => x.length);
   const words = byLv[lvl];
   const [q, setQ] = useState('');

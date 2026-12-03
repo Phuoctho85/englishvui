@@ -4,7 +4,7 @@ import VOCAB from './vocab.json';
 
 const W = (e, w, ipa, vi, ex, exVi) => ({ e, w, ipa, vi, ex, exVi });
 
-export const DATA = {
+const BASE = {
   kids: [
     { id: 'animals', name: 'Động vật', icon: '🦁', words: [
       W('🐱', 'cat', '/kæt/', 'con mèo', 'The cat is sleeping on the sofa.', 'Con mèo đang ngủ trên ghế sô-pha.'),
@@ -106,10 +106,10 @@ export const DATA = {
       W('🧔', 'uncle', '/ˈʌŋkəl/', 'chú, bác, cậu', 'My uncle lives in Hanoi.', 'Chú của tớ sống ở Hà Nội.'),
       W('👩‍🦰', 'aunt', '/ænt/', 'cô, dì, bác gái', 'My aunt makes good cakes.', 'Dì của tớ làm bánh rất ngon.'),
       W('🧒', 'cousin', '/ˈkʌzən/', 'anh chị em họ', 'I play with my cousin on Sunday.', 'Chủ nhật tớ chơi với em họ.'),
-      W('👦', 'son', '/sʌn/', 'con trai', 'Tom is their son.', 'Tom là con trai của họ.'),
-      W('👧', 'daughter', '/ˈdɔːtər/', 'con gái', 'Anna is their daughter.', 'Anna là con gái của họ.'),
+      W('👨‍👦', 'son', '/sʌn/', 'con trai', 'Tom is their son.', 'Tom là con trai của họ.'),
+      W('👩‍👧', 'daughter', '/ˈdɔːtər/', 'con gái', 'Anna is their daughter.', 'Anna là con gái của họ.'),
       W('👫', 'parents', '/ˈpɛrənts/', 'bố mẹ', 'My parents work in an office.', 'Bố mẹ tớ làm việc ở văn phòng.'),
-      W('👴', 'grandparents', '/ˈɡrænpɛrənts/', 'ông bà', 'I visit my grandparents every summer.', 'Mùa hè nào tớ cũng về thăm ông bà.'),
+      W('👴👵', 'grandparents', '/ˈɡrænpɛrənts/', 'ông bà', 'I visit my grandparents every summer.', 'Mùa hè nào tớ cũng về thăm ông bà.'),
       W('👯', 'twins', '/twɪnz/', 'anh chị em sinh đôi', 'They are twins.', 'Họ là anh em sinh đôi.'),
       W('🏠', 'home', '/hoʊm/', 'nhà', 'I go home at four o\'clock.', 'Tớ về nhà lúc bốn giờ.'),
       W('🐕', 'pet', '/pɛt/', 'thú cưng', 'Do you have a pet?', 'Bạn có thú cưng không?'),
@@ -152,7 +152,7 @@ export const DATA = {
       W('💪', 'arm', '/ɑːrm/', 'cánh tay', 'Raise your arm.', 'Giơ tay lên nào.'),
       W('🦵', 'leg', '/lɛɡ/', 'cái chân', 'A dog has four legs.', 'Con chó có bốn chân.'),
       W('☝️', 'finger', '/ˈfɪŋɡər/', 'ngón tay', 'I have ten fingers.', 'Tớ có mười ngón tay.'),
-      W('🦶', 'toe', '/toʊ/', 'ngón chân', 'Touch your toes.', 'Chạm vào ngón chân nào.'),
+      W('👣', 'toe', '/toʊ/', 'ngón chân', 'Touch your toes.', 'Chạm vào ngón chân nào.'),
       W('🏃', 'knee', '/niː/', 'đầu gối', 'I hurt my knee.', 'Tớ bị đau đầu gối.'),
       W('🤷', 'shoulder', '/ˈʃoʊldər/', 'vai', 'Put your hands on your shoulders.', 'Đặt tay lên vai nào.'),
       W('🦒', 'neck', '/nɛk/', 'cái cổ', 'The giraffe has a long neck.', 'Hươu cao cổ có cái cổ dài.'),
@@ -362,5 +362,20 @@ export const DATA = {
     ] },
     ...VOCAB,
   ],
+};
+
+// Trẻ em: chỉ lấy từ có emoji riêng (trò Ghép cặp của trẻ ghép từ với hình, trùng hình sẽ không phân biệt được)
+const KIDS_MERGE = { animals: ['v-animals'], colors: ['v-colors'], toys: ['v-hobbies'], school: ['v-school'], family: ['v-family'], food: ['v-food', 'v-fruitveg', 'v-drinks'], body: ['v-body'], weather: ['v-weather'] };
+const KIDS_NEW = ['v-home', 'v-chores', 'v-clothes', 'v-numbers', 'v-nature', 'v-transport', 'v-town', 'v-sports', 'v-feelings', 'v-people', 'v-jobs', 'v-media', 'v-verbs1'];
+const byId = Object.fromEntries(VOCAB.map(t => [t.id, t]));
+const addPictured = (topic, ids) => {
+  const ws = new Set(topic.words.map(w => w.w)), es = new Set(topic.words.map(w => w.e));
+  const extra = ids.flatMap(id => byId[id].words.filter(w => w.e !== byId[id].icon && !ws.has(w.w) && !es.has(w.e) && es.add(w.e) && ws.add(w.w)));
+  return { ...topic, words: [...topic.words, ...extra] };
+};
+
+export const DATA = {
+  kids: [...BASE.kids.map(t => addPictured(t, KIDS_MERGE[t.id] || [])), ...KIDS_NEW.map(id => addPictured({ ...byId[id], words: [] }, [id]))],
+  adults: BASE.adults,
 };
 
