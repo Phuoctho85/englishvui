@@ -2,10 +2,11 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   Volume2, RotateCw, ChevronLeft, ChevronRight, Flame, Trophy, Layers,
   Puzzle, Headphones, Shuffle, Award, Baby, Briefcase, Check, X,
-  Sparkles, Gauge, RefreshCw, Star, Download, Mic, MicOff, Bookmark, BookmarkCheck, Loader2, Keyboard
+  Sparkles, Gauge, RefreshCw, Star, Download, Mic, MicOff, Bookmark, BookmarkCheck, Loader2, Keyboard, BookOpen
 } from 'lucide-react';
 import { detectEngine, listenOnce, stopListening, isMatch, norm, localPackState, installLocalPack } from './speech';
 import { DATA } from './data';
+import { GRAMMAR } from './grammar';
 
 const BADGES = [
   { id: 'first', e: '🌱', name: 'Khởi đầu', desc: 'Nhận XP đầu tiên', ok: s => s.xp > 0 },
@@ -27,6 +28,11 @@ const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) 
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 const dayKey = (d = new Date()) => d.toDateString();
 // Hồ sơ đầu tiên ('me') giữ key cũ để không mất tiến độ đã học trước khi có nhiều hồ sơ
+// Ôn tập ngắt quãng (Leitner): nhớ thì hộp +1, lần ôn sau cách SRS_GAP[hộp] ngày; quên thì về hộp 0, ôn lại ngày mai
+const SRS_GAP = [1, 3, 7, 14, 30, 60];
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5); // số ngày theo giờ máy
+const nextSrs = (old, ok) => { const b = ok ? Math.min((old?.b ?? -1) + 1, SRS_GAP.length - 1) : 0; return { b, due: today() + SRS_GAP[b] }; };
+console.assert(nextSrs(undefined, true).b === 0 && nextSrs({ b: 5 }, true).b === 5 && nextSrs({ b: 3 }, false).due === today() + 1, 'nextSrs');
 const profKey = id => id === 'me' ? 'ev-progress' : `ev-progress-${id}`;
 const loadJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const load = id => loadJSON(profKey(id), null);
@@ -156,7 +162,7 @@ function Fireworks({ burst }) {
 }
 
 /* ---------- 1. Flashcard ---------- */
-function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark }) {
+function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark, remember }) {
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
   const seen = useRef(new Set());
@@ -206,6 +212,12 @@ function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark }) 
           </div>
         </div>
       </div>
+      {flip && (
+        <div className="flex gap-3" role="group" aria-label="Bạn đã nhớ từ này chưa?">
+          <button className={`${t.ghost} text-rose-600`} onClick={() => { remember(w.w, false); go(1); }}>😕 Chưa nhớ</button>
+          <button className={`${t.btn}`} onClick={() => { remember(w.w, true); go(1); }}>😄 Đã nhớ</button>
+        </div>
+      )}
       <div className="flex gap-3">
         <button className={`${t.ghost} inline-flex items-center gap-1`} onClick={() => go(-1)} aria-label="Thẻ trước"><ChevronLeft size={20} /> Trước</button>
         <button className={`${t.btn} inline-flex items-center gap-1`} onClick={() => go(1)} aria-label="Thẻ sau">Sau <ChevronRight size={20} /></button>
@@ -520,6 +532,7 @@ function Achievements({ prog, t, kids, bookmarks, toggleBookmark }) {
     ['Nghe đúng', prog.stats.listen],
     ['Câu xếp đúng', prog.stats.sentences],
     ['Phát âm chuẩn', prog.stats.speech || 0],
+    ['Câu ngữ pháp đúng', prog.stats.grammar || 0],
   ];
 
   return (
@@ -568,6 +581,80 @@ function Achievements({ prog, t, kids, bookmarks, toggleBookmark }) {
   );
 }
 
+/* ---------- 6. Ngữ pháp ---------- */
+// Trẻ em chỉ học bài Dễ
+function Grammar({ t, kids, rate, award, celebrate }) {
+  const list = GRAMMAR.filter(l => !kids || l.lv === 0);
+  const [lesson, setLesson] = useState(null);
+  const [n, setN] = useState(0);
+  const [picked, setPicked] = useState(null);
+  const [score, setScore] = useState(0);
+  const open = l => { setLesson(l); setN(0); setPicked(null); setScore(0); };
+  const tileOff = kids ? 'border-sky-200 bg-white hover:border-sky-400' : 'border-slate-200 bg-white hover:border-slate-400';
+
+  if (!lesson) return (
+    <div className="grid sm:grid-cols-2 gap-3">
+      {list.map(l => (
+        <button key={l.id} onClick={() => { sfx.tap(); open(l); }} className={`${t.tile} ${tileOff} flex items-center gap-3 text-left`}>
+          <span className="text-3xl" aria-hidden="true">{l.icon}</span>
+          <span className="flex-1">{l.name}<span className="block text-xs font-medium opacity-60">{LEVELS[l.lv].icon} {LEVELS[l.lv].name} · {l.qs.length} câu</span></span>
+        </button>
+      ))}
+    </div>
+  );
+  const back = <button className={`${t.ghost} inline-flex items-center gap-1`} onClick={() => setLesson(null)}><ChevronLeft size={18} /> Danh sách bài</button>;
+  const q = lesson.qs[n];
+  if (!q) return (
+    <div className="space-y-4">
+      <Done t={t} kids={kids} title={`Đúng ${score}/${lesson.qs.length} câu`} sub={score >= lesson.qs.length - 1 ? 'Bạn đã nắm vững bài này!' : 'Đọc lại phần giải thích rồi làm lại nhé!'} onAgain={() => open(lesson)} />
+      {back}
+    </div>
+  );
+  const choose = k => {
+    if (picked !== null) return;
+    setPicked(k);
+    if (k === q.a) { sfx.ok(); setScore(x => x + 1); award(10, 'grammar'); } else sfx.bad();
+  };
+  const next = () => {
+    if (n + 1 === lesson.qs.length && score >= lesson.qs.length - 1) celebrate();
+    setPicked(null); setN(n + 1);
+  };
+  const [before, after] = q.q.split('___');
+  return (
+    <div className="space-y-5">
+      {back}
+      <details className={`${t.card} p-5`} open={n === 0}>
+        <summary className="font-bold cursor-pointer">{lesson.icon} {lesson.name}</summary>
+        <p className="mt-3 leading-relaxed">{lesson.tip}</p>
+        <ul className="mt-3 space-y-2">
+          {lesson.ex.map(e => <li key={e} className="flex items-center gap-2"><SpeakBtn text={e} rate={rate} t={t} kids={kids} label={`Nghe: ${e}`} /><span className="font-semibold">{e}</span></li>)}
+        </ul>
+      </details>
+      <div className="flex items-center gap-3 text-sm font-semibold opacity-80"><span className="whitespace-nowrap">Câu {n + 1}/{lesson.qs.length}</span><Bar value={n / lesson.qs.length} t={t} label="Tiến độ bài" /></div>
+      <p className={`${t.card} p-6 text-xl sm:text-2xl font-bold text-center`}>
+        {before}<span className={`inline-block min-w-[4rem] border-b-4 px-1 ${picked === null ? 'border-current opacity-40' : picked === q.a ? 'border-emerald-500 text-emerald-600' : 'border-rose-400 text-rose-600'}`}>{picked === null ? ' ' : q.o[picked]}</span>{after}
+      </p>
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        {q.o.map((o, k) => {
+          const right = picked !== null && k === q.a, wrong = picked === k && k !== q.a;
+          return (
+            <button key={o} onClick={() => choose(k)} disabled={picked !== null}
+              className={`${t.tile} transition inline-flex items-center justify-center gap-1 ${right ? 'border-emerald-500 bg-emerald-50' : wrong ? 'shake border-rose-400 bg-rose-50' : tileOff}`}>
+              {o}{right && <Check className="text-emerald-600" size={20} />}{wrong && <X className="text-rose-500" size={20} />}
+            </button>
+          );
+        })}
+      </div>
+      {picked !== null && (
+        <div className="flex items-center justify-between gap-3 pop">
+          <p className={`font-semibold ${picked === q.a ? 'text-emerald-600' : 'text-rose-600'}`}>{picked === q.a ? 'Đúng rồi! +10 XP. ' : `Đáp án: ${q.o[q.a]}. `}<span className="font-medium opacity-80">{q.why}</span></p>
+          <button className={t.btn} onClick={next}>{n + 1 === lesson.qs.length ? 'Xem kết quả' : 'Tiếp tục'}</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ---------- Ứng dụng chính ---------- */
 const TABS = [
   { id: 'cards', name: 'Flashcard', Icon: Layers },
@@ -575,6 +662,7 @@ const TABS = [
   { id: 'match', name: 'Ghép cặp', Icon: Puzzle },
   { id: 'listen', name: 'Nghe & Chọn', Icon: Headphones },
   { id: 'build', name: 'Xếp câu', Icon: Shuffle },
+  { id: 'grammar', name: 'Ngữ pháp', Icon: BookOpen },
   { id: 'badges', name: 'Thành tích', Icon: Award },
 ];
 const EMPTY = { mode: 'kids', xp: 0, streak: 0, last: null, bookmarks: [], stats: { cards: 0, match: 0, listen: 0, sentences: 0, speech: 0 } };
@@ -660,17 +748,25 @@ function Learner({ me, open, onOpen, profiles }) {
   const [prog, setProg] = useState(() => ({ ...EMPTY, ...load(me.id) }));
   const kids = prog.mode === 'kids';
   const t = THEMES[prog.mode];
-  const topics = DATA[prog.mode];
-  const [topicId, setTopicId] = useState(topics[0].id);
-  const topic = topics.find(x => x.id === topicId) || topics[0];
+  const [topicId, setTopicId] = useState(DATA[prog.mode][0].id);
+  const srs = prog.srs || {};
+  const allWords = useMemo(() => [...new Map(DATA[prog.mode].flatMap(tp => tp.words).map(w => [w.w, w])).values()], [prog.mode]);
+  const dueWords = allWords.filter(w => srs[w.w] && srs[w.w].due <= today());
+  // Danh sách ôn chốt lúc bấm vào, để chấm nhớ/quên không làm thẻ biến mất giữa chừng
+  const [review, setReview] = useState(null);
+  const startReview = () => { setReview({ id: 'review', name: 'Ôn tập hôm nay', icon: '🔁', words: dueWords, review: true }); setTopicId('review'); };
+  // Trò chơi cần ít nhất 4 từ để có đáp án nhiễu
+  const topics = dueWords.length >= 4 || topicId === 'review' ? [...(review && topicId === 'review' ? [review] : [{ id: 'review', name: `Ôn tập hôm nay (${dueWords.length})`, icon: '🔁', words: dueWords, review: true }]), ...DATA[prog.mode]] : DATA[prog.mode];
+  const topic = topics.find(x => x.id === topicId) || topics.find(x => !x.review);
   // Từ nhập có sẵn lv (theo CEFR-J); 16 chủ đề tự soạn chưa có thì chia theo vị trí: 8 từ đầu Dễ, 6 Vừa, 6 Khó
   const byLv = useMemo(() => {
+    if (topic.review) return [topic.words, [], []];
     const g = LEVELS.map((_, k) => topic.words.filter((w, i) => (w.lv ?? (i < 8 ? 0 : i < 14 ? 1 : 2)) === k));
     // Cấp dưới 4 từ thì gộp vào cấp dễ hơn: trò chơi cần ít nhất 4 từ để có đáp án nhiễu
     for (let k = 1; k < g.length; k++) if (g[k].length && g[k].length < 4) { g[k - 1] = [...g[k - 1], ...g[k]]; g[k] = []; }
     return g;
   }, [topic]);
-  const lvl = byLv[prog.lvl || 0].length ? prog.lvl || 0 : byLv.findIndex(x => x.length);
+  const lvl = topic.review ? 0 : byLv[prog.lvl || 0].length ? prog.lvl || 0 : byLv.findIndex(x => x.length);
   const words = byLv[lvl];
   const [q, setQ] = useState('');
   const shown = q ? topics.filter(tp => fold(tp.name + ' ' + tp.words.map(w => w.w + ' ' + w.vi).join(' ')).includes(fold(q))) : topics;
@@ -717,7 +813,8 @@ function Learner({ me, open, onOpen, profiles }) {
 
   const celebrate = () => { setBurst(b => b + 1); sfx.win(); if (kids) setTimeout(() => speak('Excellent! You are a star!', rate), 400); };
   const bookmarks = prog.bookmarks || [];
-  const props = { words, t, kids, rate, award, celebrate, bookmarks, toggleBookmark };
+  const remember = (word, ok) => setProg(p => ({ ...p, srs: { ...p.srs, [word]: nextSrs(p.srs?.[word], ok) } }));
+  const props = { words, t, kids, rate, award, celebrate, bookmarks, toggleBookmark, remember };
   const level = Math.floor(prog.xp / 100) + 1;
   const streakAlive = prog.last === dayKey() || prog.last === dayKey(new Date(Date.now() - 864e5));
 
@@ -774,7 +871,7 @@ function Learner({ me, open, onOpen, profiles }) {
             {!shown.length && <p className="text-sm opacity-60">Không tìm thấy.</p>}
             <div className="flex lg:flex-col gap-2 overflow-x-auto lg:max-h-[45vh] lg:overflow-y-auto pb-1">
               {shown.map(tp => (
-                <button key={tp.id} onClick={() => setTopicId(tp.id)} aria-pressed={tp.id === topic.id}
+                <button key={tp.id} onClick={() => tp.review ? startReview() : setTopicId(tp.id)} aria-pressed={tp.id === topic.id}
                   className={`shrink-0 inline-flex items-center gap-2 text-left ${kids ? 'rounded-2xl border-4 px-4 py-2 text-lg font-bold' : 'rounded-lg border px-3 py-2 text-sm font-medium'} ${tp.id === topic.id ? (kids ? 'border-orange-400 bg-orange-50' : 'border-slate-900 bg-white') : (kids ? 'border-transparent bg-white' : 'border-slate-200 bg-white hover:border-slate-400')}`}>
                   <span className={kids ? 'text-2xl' : 'text-lg'} aria-hidden="true">{tp.icon}</span>{tp.name}
                 </button>
@@ -782,9 +879,9 @@ function Learner({ me, open, onOpen, profiles }) {
             </div>
           </div>
           <div>
-            <p className="text-sm font-semibold opacity-60 mb-2">Cấp độ</p>
+            {!topic.review && <p className="text-sm font-semibold opacity-60 mb-2">Cấp độ</p>}
             <div className="flex gap-2" role="radiogroup" aria-label="Cấp độ">
-              {LEVELS.map((L, k) => byLv[k].length > 0 && (
+              {!topic.review && LEVELS.map((L, k) => byLv[k].length > 0 && (
                 <button key={k} role="radio" aria-checked={lvl === k} onClick={() => { sfx.tap(); setProg(p => ({ ...p, lvl: k })); }}
                   className={`flex-1 px-2 py-2 font-bold ${kids ? 'rounded-2xl border-4 text-base' : 'rounded-lg border text-sm'} ${lvl === k ? (kids ? 'border-orange-400 bg-orange-50' : 'border-slate-900 bg-white') : (kids ? 'border-transparent bg-white' : 'border-slate-200 bg-white hover:border-slate-400')}`}>
                   {L.icon} {L.name} <span className="opacity-50 font-medium">{byLv[k].length}</span>
@@ -800,7 +897,7 @@ function Learner({ me, open, onOpen, profiles }) {
         </aside>
 
         <section className="min-w-0">
-          <h1 className={`${t.h} mb-4`}>{TABS.find(x => x.id === tab).name}{tab !== 'badges' && <span className="opacity-50 font-medium"> · {topic.name} · {LEVELS[lvl].name}</span>}</h1>
+          <h1 className={`${t.h} mb-4`}>{TABS.find(x => x.id === tab).name}{tab !== 'badges' && tab !== 'grammar' && <span className="opacity-50 font-medium"> · {topic.name}{!topic.review && ` · ${LEVELS[lvl].name}`}</span>}</h1>
           <div key={`${topic.id}-${lvl}`}>{/* đổi chủ đề/cấp thì làm mới trò chơi, tránh chỉ số cũ vượt số từ */}
           {tab === 'cards' && <Flashcards {...props} />}
           {tab === 'speak' && <SpeechLab {...props} />}
@@ -808,6 +905,7 @@ function Learner({ me, open, onOpen, profiles }) {
           {tab === 'listen' && <ListenPick {...props} />}
           {tab === 'build' && <SentenceBuilder {...props} />}
           </div>
+          {tab === 'grammar' && <Grammar key={prog.mode} t={t} kids={kids} rate={rate} award={award} celebrate={celebrate} />}
           {tab === 'badges' && <Achievements prog={prog} t={t} kids={kids} bookmarks={bookmarks} toggleBookmark={toggleBookmark} />}
         </section>
       </main>
