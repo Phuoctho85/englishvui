@@ -4,7 +4,7 @@ import {
   Puzzle, Headphones, Shuffle, Award, Baby, Briefcase, Check, X,
   Sparkles, Gauge, RefreshCw, Star, Download, Mic, MicOff, Bookmark, BookmarkCheck, Loader2, Keyboard
 } from 'lucide-react';
-import { detectEngine, listenOnce, stopListening, isMatch, norm } from './speech';
+import { detectEngine, listenOnce, stopListening, isMatch, norm, localPackState, installLocalPack } from './speech';
 import { DATA } from './data';
 
 const BADGES = [
@@ -218,7 +218,8 @@ function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark }) 
 // Lý do lỗi hiện cho người học, theo mã lỗi từ speech.js
 const SPEECH_ERR = {
   denied: 'App chưa được dùng micro. Điện thoại: Cài đặt → Ứng dụng → EnglishVui → Quyền → Micro. Máy tính: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → cho phép Micro. Hoặc chuyển sang gõ từ bên dưới.',
-  timeout: 'Trình duyệt này không trả kết quả nhận giọng nói. Hãy dùng Chrome hoặc Edge (cần mạng), hoặc chuyển sang gõ từ.',
+  noresult: 'Máy nghe thấy tiếng nhưng không nhận ra chữ: máy chủ nhận giọng nói không trả kết quả. Thử tải gói nhận giọng nói bên dưới, hoặc chuyển sang gõ từ.',
+  timeout: 'Dịch vụ nhận giọng nói không trả kết quả. Trên Chrome: bấm tải gói nhận giọng nói bên dưới (nếu có). Trình duyệt khác: dùng Chrome hoặc Edge. Hoặc chuyển sang gõ từ.',
   nospeech: 'Chưa nghe thấy gì. Bấm micro rồi đọc to, rõ hơn nhé.',
   network: 'Mất mạng: máy cần Internet để nhận giọng nói. Thử lại hoặc chuyển sang gõ từ.',
   error: 'Không nhận được giọng nói. Thử lại hoặc chuyển sang gõ từ.',
@@ -234,14 +235,19 @@ function SpeechLab({ words, t, kids, rate, award, celebrate }) {
   const [typed, setTyped] = useState('');
   const [bonus, setBonus] = useState(0);
   const scored = useRef(new Set()); // mỗi từ chỉ cộng XP một lần
+  const [pack, setPack] = useState(null); // gói nhận giọng nói trên máy của Chrome: 'downloadable' | 'downloading' | 'available' | ...
   const w = words[i];
 
-  useEffect(() => { detectEngine().then(setEngine); }, []);
+  useEffect(() => { detectEngine().then(e => { setEngine(e); if (e === 'web') localPackState().then(setPack); }); }, []);
+  const getPack = async () => { setPack('downloading'); setPack(await installLocalPack()); setPhase('idle'); };
   useEffect(() => { setI(0); }, [words]);
   useEffect(() => { setPhase('idle'); setHeard(''); setTyped(''); }, [w]);
   useEffect(() => () => engine && stopListening(engine), [engine]);
 
   const typeMode = engine === null || typing;
+  // Có kết quả thì cuộn để thấy cả kết quả lẫn nút "Từ tiếp theo", khỏi phải kéo chuột
+  const nextRef = useRef(null);
+  useEffect(() => { if (['ok', 'bad', 'fail'].includes(phase)) nextRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, [phase]);
   const busy = phase === 'listening' || phase === 'analyzing';
 
   const judge = (ok, said, stat) => {
@@ -313,6 +319,11 @@ function SpeechLab({ words, t, kids, rate, award, celebrate }) {
         )}
 
         {phase === 'fail' && <p role="alert" className="w-full mt-1 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm pop">{err}</p>}
+        {!typeMode && ((phase === 'fail' && pack === 'downloadable') || pack === 'downloading') && (
+          <button onClick={getPack} disabled={pack === 'downloading'} className={`${t.btn} inline-flex items-center gap-1`}>
+            {pack === 'downloading' ? <><Loader2 size={18} className="animate-spin" /> Đang tải gói nhận giọng nói…</> : <><Download size={18} /> Tải gói nhận giọng nói tiếng Anh (một lần)</>}
+          </button>
+        )}
         {done && (
           <div role="status" className={`mt-1 p-3 rounded-xl w-full pop ${phase === 'ok' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-800 shake'}`}>
             <p className="font-bold inline-flex items-center gap-1">
@@ -324,7 +335,7 @@ function SpeechLab({ words, t, kids, rate, award, celebrate }) {
         )}
       </div>
 
-      <button className={`${t.btn} inline-flex items-center gap-1`} disabled={busy} onClick={() => setI(n => (n + 1) % words.length)}>Từ tiếp theo <ChevronRight size={18} /></button>
+      <button ref={nextRef} className={`${t.btn} inline-flex items-center gap-1`} disabled={busy} onClick={() => setI(n => (n + 1) % words.length)}>Từ tiếp theo <ChevronRight size={18} /></button>
     </div>
   );
 }
@@ -715,7 +726,8 @@ function Learner({ me, open, onOpen, profiles }) {
       <style>{CSS}</style>
       <Fireworks burst={burst} />
 
-      <header className={`${t.bar} sticky top-0 z-40`}>
+      {/* Màn hình thấp (laptop nhỏ) thì thanh trên không dính, để phần giữa không bị che */}
+      <header className={`${t.bar} sticky top-0 z-40 [@media(max-height:700px)]:static`}>
         <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2 mr-auto min-w-0">
             <span className={`hidden sm:inline ${kids ? 'text-2xl font-extrabold' : 'text-lg font-bold'}`}>{!kids && <Sparkles className="inline text-blue-600 mr-1" />}EnglishVui</span>

@@ -22,8 +22,22 @@ export async function detectEngine() {
   return WebSR ? 'web' : null;
 }
 
+// Chrome mới có thể nhận giọng nói ngay trên máy (processLocally) sau khi tải gói ngôn ngữ.
+// Dùng khi máy chủ của Google không trả chữ (đã gặp trên Chrome 158: nghe thấy tiếng rồi kết thúc, không kết quả, không lỗi).
+const LOCAL = { langs: ['en-US'], processLocally: true };
+let webLocal = false;
+// 'available' | 'downloadable' | 'downloading' | 'unavailable' | null (trình duyệt không hỗ trợ)
+export async function localPackState() {
+  if (!WebSR?.available) return null;
+  try { const st = await WebSR.available(LOCAL); webLocal = st === 'available'; return st; } catch { return null; }
+}
+export async function installLocalPack() {
+  try { await WebSR.install(LOCAL); } catch { /* trả trạng thái bên dưới */ }
+  return localPackState();
+}
+
 const fail = code => Object.assign(new Error(code), { code });
-// Mã lỗi trả về: denied (bị từ chối quyền mic), nospeech (không nghe thấy gì), network, error
+// Mã lỗi trả về: denied (bị từ chối quyền mic), nospeech (không nghe thấy gì), noresult (nghe thấy tiếng nhưng không ra chữ), network, timeout, error
 const codeOf = msg => /permission|not-allowed|service-not-allowed/i.test(msg) ? 'denied'
   : /no match|no speech|no-speech|nomatch/i.test(msg) ? 'nospeech'
   : /network/i.test(msg) ? 'network' : 'error';
@@ -52,11 +66,13 @@ async function listenRaw(engine, onAnalyzing) {
   return new Promise((resolve, reject) => {
     const rec = new WebSR();
     rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 5;
-    let done = false;
+    if (webLocal) rec.processLocally = true;
+    let done = false, spoke = false;
+    rec.onspeechstart = () => { spoke = true; };
     rec.onspeechend = () => onAnalyzing?.();
     rec.onresult = e => { done = true; resolve(Array.from(e.results[0], a => a.transcript)); };
     rec.onerror = e => { done = true; reject(fail(codeOf(e.error))); };
-    rec.onend = () => { webRec = null; if (!done) reject(fail('nospeech')); };
+    rec.onend = () => { webRec = null; if (!done) reject(fail(spoke ? 'noresult' : 'nospeech')); };
     webRec = rec;
     rec.start(); // trình duyệt tự hỏi quyền mic; từ chối thì onerror 'not-allowed'
   });
