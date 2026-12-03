@@ -39,7 +39,7 @@ def ipa_word(w):
             out.append((C[p], 'C'))
     return ''.join(x for x, _ in out)
 
-IPA_FIX = {'stomachache': '/ˈstʌməkeɪk/', 'toothache': '/ˈtuθeɪk/'}  # CMUdict không có
+IPA_FIX = {'stomachache': '/ˈstʌməkeɪk/', 'toothache': '/ˈtuθeɪk/', 'earache': '/ˈɪreɪk/', 'duvet': '/duˈveɪ/', 'hairdryer': '/ˈhɛrdraɪɚ/', 'pullover': '/ˈpʊloʊvɚ/', 'tracksuit': '/ˈtræksut/', 'cashpoint': '/ˈkæʃpɔɪnt/', 'windsurfing': '/ˈwɪndsɝfɪŋ/', 'webcam': '/ˈwɛbkæm/'}  # CMUdict không có
 
 def ipa(w):
     if w in IPA_FIX: return IPA_FIX[w]
@@ -47,12 +47,13 @@ def ipa(w):
     return '/' + ' '.join(parts) + '/' if all(parts) else ''
 
 pairs = json.load(open(os.path.join(D, 'pairs.json'), encoding='utf-8'))
-cands = [(e, v) for e, v in pairs.items() if 4 <= len(e.split()) <= 9 and '"' not in e]
+cands = [(e, v) for e, v in pairs.items() if 4 <= len(e.split()) <= 12 and '"' not in e]
 NAMES = re.compile(r'\b(Tom|Mary|John|Ken|Jack|Mike|Sami|Layla)\b')
 
 def example(w):
     cs = w[0].isupper()
-    pat = re.compile(r'(?<![\w-])' + re.escape(w) + r"(s|es|ed|d|ing)?(?![\w-])", 0 if cs else re.I)
+    suf = r"(s|d)?" if w.endswith('e') else r"(s|es|ed|ing)?"  # không để "crow" + "d" thành "crowd"
+    pat = re.compile(r'(?<![\w-])' + re.escape(w) + suf + r"(?![\w-])", 0 if cs else re.I)
     best = None
     for e, v in cands:
         m = pat.search(e)
@@ -72,7 +73,10 @@ for line in open(os.path.join(HERE, 'vocab_src.txt'), encoding='utf-8'):
     line = line.rstrip('\n')
     if not line: continue
     if line.startswith('#'):
-        tid, name, icon = line[1:].split('|'); topics.append({'id': tid, 'name': name, 'icon': icon, 'words': []}); continue
+        tid, name, icon = line[1:].split('|')
+        cur = next((t for t in topics if t['id'] == tid), None)  # cùng id lần nữa = thêm từ vào chủ đề đã có
+        if not cur: cur = {'id': tid, 'name': name, 'icon': icon, 'words': []}; topics.append(cur)
+        continue
     w, vi, e = line.split('|')
     k = w.lower()
     if k in seen: problems.append(f'trùng: {w}'); continue
@@ -82,7 +86,7 @@ for line in open(os.path.join(HERE, 'vocab_src.txt'), encoding='utf-8'):
     if not ex: problems.append(f'thiếu ví dụ: {w}'); ex = ('', '')
     p = ipa(w)
     if not p: problems.append(f'thiếu IPA: {w}')
-    topics[-1]['words'].append({'e': e or topics[-1]['icon'], 'w': w, 'ipa': p, 'vi': vi, 'ex': ex[0], 'exVi': ex[1], 'lv': min(cefr[k], 2)})
+    cur['words'].append({'e': e or cur['icon'], 'w': w, 'ipa': p, 'vi': vi, 'ex': ex[0], 'exVi': ex[1], 'lv': min(cefr[k], 2)})
 
 json.dump(topics, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 n = sum(len(t['words']) for t in topics)

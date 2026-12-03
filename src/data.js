@@ -2,7 +2,8 @@
 // vocab.json: tạo bởi script nhập CEFR-J + CMUdict + Tatoeba, mỗi từ có lv (0=A1, 1=A2, 2=B1)
 import VOCAB from './vocab.json';
 
-const W = (e, w, ipa, vi, ex, exVi) => ({ e, w, ipa, vi, ex, exVi });
+// lv (0 Dễ, 1 Vừa, 2 Khó) chỉ có ở từ thêm sau; từ không có lv thì App chia theo vị trí
+const W = (e, w, ipa, vi, ex, exVi, lv) => ({ e, w, ipa, vi, ex, exVi, lv });
 
 const BASE = {
   kids: [
@@ -337,6 +338,30 @@ const BASE = {
       W('🧑‍🎓', 'fresh graduate', '/frɛʃ ˈɡrædʒuət/', 'sinh viên mới tốt nghiệp', 'I am a fresh graduate in marketing.', 'Tôi mới tốt nghiệp ngành marketing.'),
       W('📆', 'notice period', '/ˈnoʊtɪs ˈpɪriəd/', 'thời gian báo trước khi nghỉ', 'My notice period is one month.', 'Tôi cần báo trước một tháng.'),
       W('📇', 'references', '/ˈrɛfərənsɪz/', 'người giới thiệu', 'Can you provide two references?', 'Bạn có thể cung cấp hai người giới thiệu không?'),
+      W("👋", "tell me about yourself", "/tɛl mi əˈbaʊt jɔrˈsɛlf/", "hãy giới thiệu về bản thân", "Can you tell me about yourself?", "Bạn có thể giới thiệu về bản thân không?", 0),
+      W("🙂", "thank you for coming", "/θæŋk ju fɚ ˈkʌmɪŋ/", "cảm ơn bạn đã đến", "Thank you for coming today.", "Cảm ơn bạn hôm nay đã đến.", 0),
+      W("🤝", "nice to meet you too", "/naɪs tə mit ju tu/", "tôi cũng rất vui được gặp bạn", "Nice to meet you too, Ms. Lan.", "Tôi cũng rất vui được gặp chị, chị Lan.", 0),
+      W("💼", "current job", "/ˈkɝənt dʒɑb/", "công việc hiện tại", "Tell me about your current job.", "Hãy kể về công việc hiện tại của bạn.", 0),
+      W("🎓", "major", "/ˈmeɪdʒɚ/", "chuyên ngành", "My major was accounting.", "Chuyên ngành của tôi là kế toán.", 0),
+      W("🗣️", "speak English", "/spik ˈɪŋɡlɪʃ/", "nói tiếng Anh", "Can you speak English well?", "Bạn nói tiếng Anh tốt không?", 0),
+      W("⏰", "be on time", "/bi ɑn taɪm/", "đúng giờ", "Always be on time for an interview.", "Luôn đến phỏng vấn đúng giờ.", 0),
+      W("📞", "call you back", "/kɔl ju bæk/", "gọi lại cho bạn", "We will call you back next week.", "Tuần sau chúng tôi sẽ gọi lại cho bạn.", 0),
+      W("📈", "improve my skills", "/ɪmˈpruv maɪ skɪlz/", "nâng cao kỹ năng", "I want to improve my skills in marketing.", "Tôi muốn nâng cao kỹ năng tiếp thị.", 1),
+      W("🎯", "why do you want this job", "/waɪ du ju wɑnt ðɪs dʒɑb/", "vì sao bạn muốn công việc này", "Why do you want this job?", "Vì sao bạn muốn công việc này?", 1),
+      W("🔭", "in five years", "/ɪn faɪv jɪrz/", "trong năm năm tới", "Where do you see yourself in five years?", "Bạn thấy mình ở đâu trong năm năm tới?", 1),
+      W("🧩", "solve problems", "/sɑlv ˈprɑbləmz/", "giải quyết vấn đề", "I am good at solving problems.", "Tôi giỏi giải quyết vấn đề.", 1),
+      W("⏳", "meet deadlines", "/mit ˈdɛdlaɪnz/", "hoàn thành đúng hạn", "I always meet deadlines.", "Tôi luôn hoàn thành công việc đúng hạn.", 1),
+      W("🤗", "work well with others", "/wɝk wɛl wɪð ˈʌðɚz/", "làm việc tốt với người khác", "I work well with others.", "Tôi làm việc tốt với người khác.", 1),
+      W("📝", "fill in the form", "/fɪl ɪn ðə fɔrm/", "điền vào mẫu đơn", "Please fill in the form before the interview.", "Vui lòng điền vào mẫu đơn trước buổi phỏng vấn.", 1),
+      W("🚀", "learn quickly", "/lɝn ˈkwɪkli/", "học nhanh", "I learn quickly and work hard.", "Tôi học nhanh và làm việc chăm chỉ.", 1),
+      W("💰", "salary expectations", "/ˈsæləri ˌɛkspɛkˈteɪʃənz/", "mức lương mong muốn", "What are your salary expectations?", "Mức lương mong muốn của bạn là bao nhiêu?", 2),
+      W("🎁", "benefits package", "/ˈbɛnəfɪts ˈpækɪdʒ/", "chế độ phúc lợi", "The benefits package includes health insurance.", "Chế độ phúc lợi bao gồm bảo hiểm sức khỏe.", 2),
+      W("🧪", "probation period", "/proʊˈbeɪʃən ˈpɪriəd/", "thời gian thử việc", "The probation period is two months.", "Thời gian thử việc là hai tháng.", 2),
+      W("👔", "report to", "/rɪˈpɔrt tu/", "báo cáo cho (cấp trên)", "You will report to the sales manager.", "Bạn sẽ báo cáo cho trưởng phòng kinh doanh.", 2),
+      W("🏃", "take initiative", "/teɪk ɪˈnɪʃətɪv/", "chủ động", "She often takes initiative at work.", "Cô ấy thường chủ động trong công việc.", 2),
+      W("⚖️", "work-life balance", "/wɝk laɪf ˈbæləns/", "cân bằng công việc và cuộc sống", "This company values work-life balance.", "Công ty này coi trọng sự cân bằng giữa công việc và cuộc sống.", 2),
+      W("🔄", "career change", "/kəˈrɪr tʃeɪndʒ/", "chuyển ngành nghề", "I am looking for a career change.", "Tôi đang tìm cách chuyển sang ngành nghề khác.", 2),
+      W("🌟", "a good fit", "/ə ɡʊd fɪt/", "người phù hợp", "I believe I am a good fit for this role.", "Tôi tin rằng tôi phù hợp với vị trí này.", 2),
     ] },
     { id: 'smalltalk', name: 'Giao tiếp xã giao', icon: '👋', words: [
       W('🙂', 'nice to meet you', '/naɪs tə miːt juː/', 'rất vui được gặp bạn', 'Hi, I am Lan. Nice to meet you.', 'Chào, mình là Lan. Rất vui được gặp bạn.'),
@@ -359,8 +384,31 @@ const BASE = {
       W('👋', 'see you later', '/siː juː ˈleɪtər/', 'hẹn gặp lại', 'I have to go. See you later!', 'Mình phải đi rồi. Hẹn gặp lại!'),
       W('💚', 'take care', '/teɪk kɛr/', 'giữ gìn sức khỏe nhé', 'Bye, take care!', 'Tạm biệt, giữ gìn sức khỏe nhé!'),
       W('✈️', 'have a nice trip', '/hæv ə naɪs trɪp/', 'chúc chuyến đi vui vẻ', 'Have a nice trip to Singapore!', 'Chúc bạn đi Singapore vui vẻ!'),
+      W("🌞", "good morning", "/ɡʊd ˈmɔrnɪŋ/", "chào buổi sáng", "Good morning! Did you sleep well?", "Chào buổi sáng! Bạn ngủ ngon không?", 0),
+      W("😊", "how are you", "/haʊ ɑr ju/", "bạn khỏe không", "Hi Nam, how are you?", "Chào Nam, bạn khỏe không?", 0),
+      W("👌", "I'm fine, thanks", "/aɪm faɪn θæŋks/", "mình khỏe, cảm ơn", "I'm fine, thanks. And you?", "Mình khỏe, cảm ơn. Còn bạn?", 0),
+      W("🙏", "thank you so much", "/θæŋk ju soʊ mʌtʃ/", "cảm ơn rất nhiều", "Thank you so much for your help.", "Cảm ơn bạn rất nhiều vì đã giúp đỡ.", 0),
+      W("😌", "you're welcome", "/jʊr ˈwɛlkəm/", "không có gì", "You're welcome. Any time!", "Không có gì. Lúc nào cũng được!", 0),
+      W("🌙", "good night", "/ɡʊd naɪt/", "chúc ngủ ngon", "Good night and sweet dreams.", "Chúc ngủ ngon và mơ đẹp nhé.", 0),
+      W("🤔", "what's your name", "/wʌts jɔr neɪm/", "bạn tên là gì", "Hi, what's your name?", "Chào bạn, bạn tên là gì?", 0),
+      W("🔁", "see you tomorrow", "/si ju təˈmɑroʊ/", "hẹn gặp ngày mai", "Bye! See you tomorrow.", "Tạm biệt! Hẹn gặp ngày mai.", 0),
+      W("🌦️", "nice weather today", "/naɪs ˈwɛðɚ təˈdeɪ/", "hôm nay trời đẹp nhỉ", "Nice weather today, isn't it?", "Hôm nay trời đẹp nhỉ?", 1),
+      W("🎉", "what are you up to", "/wʌt ɑr ju ʌp tu/", "bạn định làm gì", "What are you up to this weekend?", "Cuối tuần này bạn định làm gì?", 1),
+      W("🙌", "good for you", "/ɡʊd fɔr ju/", "mừng cho bạn", "You passed the exam? Good for you!", "Bạn đậu kỳ thi rồi à? Mừng cho bạn!", 1),
+      W("😲", "no way", "/noʊ weɪ/", "không thể nào", "No way! That's amazing!", "Không thể nào! Tuyệt quá!", 1),
+      W("🤷", "it depends", "/ɪt dɪˈpɛndz/", "còn tùy", "It depends on the weather.", "Còn tùy vào thời tiết.", 1),
+      W("🙋", "can I ask you something", "/kæn aɪ æsk ju ˈsʌmθɪŋ/", "cho tôi hỏi một chút", "Excuse me, can I ask you something?", "Xin lỗi, cho tôi hỏi một chút được không?", 1),
+      W("🥂", "cheers", "/tʃɪrz/", "cảm ơn nhé, nâng ly", "Cheers for the coffee!", "Cảm ơn vì ly cà phê nhé!", 1),
+      W("📲", "keep in touch", "/kip ɪn tʌtʃ/", "giữ liên lạc", "Let's keep in touch!", "Mình giữ liên lạc nhé!", 1),
+      W("😅", "I didn't catch that", "/aɪ ˈdɪdənt kætʃ ðæt/", "tôi nghe chưa rõ", "Sorry, I didn't catch that.", "Xin lỗi, tôi nghe chưa rõ.", 2),
+      W("🔂", "could you say that again", "/kʊd ju seɪ ðæt əˈɡɛn/", "bạn nói lại được không", "Could you say that again, please?", "Bạn nói lại giúp tôi được không?", 2),
+      W("🧊", "break the ice", "/breɪk ði aɪs/", "phá vỡ sự ngại ngùng", "He told a joke to break the ice.", "Anh ấy kể chuyện cười để phá vỡ sự ngại ngùng.", 2),
+      W("🍰", "piece of cake", "/pis əv keɪk/", "dễ như ăn bánh", "The test was a piece of cake.", "Bài kiểm tra dễ như ăn bánh.", 2),
+      W("🤞", "fingers crossed", "/ˈfɪŋɡɚz krɔst/", "cầu mong may mắn", "Fingers crossed for your exam!", "Cầu mong bạn thi tốt nhé!", 2),
+      W("🙃", "never mind", "/ˈnɛvɚ maɪnd/", "không sao, bỏ qua đi", "Never mind, it's not important.", "Không sao, chuyện đó không quan trọng.", 2),
+      W("🕰️", "it's been a while", "/ɪts bɪn ə waɪl/", "lâu rồi không gặp", "Hi Mai! It's been a while.", "Chào Mai! Lâu rồi không gặp.", 2),
+      W("💬", "I see what you mean", "/aɪ si wʌt ju min/", "tôi hiểu ý bạn", "I see what you mean, but I don't agree.", "Tôi hiểu ý bạn, nhưng tôi không đồng ý.", 2),
     ] },
-    ...VOCAB,
   ],
 };
 
@@ -368,14 +416,18 @@ const BASE = {
 const KIDS_MERGE = { animals: ['v-animals'], colors: ['v-colors'], toys: ['v-hobbies'], school: ['v-school'], family: ['v-family'], food: ['v-food', 'v-fruitveg', 'v-drinks'], body: ['v-body'], weather: ['v-weather'] };
 const KIDS_NEW = ['v-home', 'v-chores', 'v-clothes', 'v-numbers', 'v-nature', 'v-transport', 'v-town', 'v-sports', 'v-feelings', 'v-people', 'v-jobs', 'v-media', 'v-verbs1'];
 const byId = Object.fromEntries(VOCAB.map(t => [t.id, t]));
-const addPictured = (topic, ids) => {
+const addWords = (topic, ids, pictured) => {
   const ws = new Set(topic.words.map(w => w.w)), es = new Set(topic.words.map(w => w.e));
-  const extra = ids.flatMap(id => byId[id].words.filter(w => w.e !== byId[id].icon && !ws.has(w.w) && !es.has(w.e) && es.add(w.e) && ws.add(w.w)));
+  const extra = ids.flatMap(id => byId[id].words.filter(w => !ws.has(w.w) && ws.add(w.w) && (!pictured || (w.e !== byId[id].icon && !es.has(w.e) && es.add(w.e)))));
   return { ...topic, words: [...topic.words, ...extra] };
 };
 
+// Người lớn: gộp chủ đề nhập vào chủ đề tự soạn cùng loại, tránh hai chủ đề trùng tên và để mỗi cấp nhiều từ hơn
+const ADULT_MERGE = { work: ['v-office'], daily: ['v-chores'], travel: ['v-travel'], restaurant: ['v-drinks'], shopping: ['v-shopping'], health: ['v-health'] };
+const merged = new Set(Object.values(ADULT_MERGE).flat());
+
 export const DATA = {
-  kids: [...BASE.kids.map(t => addPictured(t, KIDS_MERGE[t.id] || [])), ...KIDS_NEW.map(id => addPictured({ ...byId[id], words: [] }, [id]))],
-  adults: BASE.adults,
+  kids: [...BASE.kids.map(t => addWords(t, KIDS_MERGE[t.id] || [], true)), ...KIDS_NEW.map(id => addWords({ ...byId[id], words: [] }, [id], true))],
+  adults: [...BASE.adults.map(t => addWords(t, ADULT_MERGE[t.id] || [])), ...VOCAB.filter(t => !merged.has(t.id))],
 };
 

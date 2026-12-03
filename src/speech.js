@@ -29,7 +29,16 @@ const codeOf = msg => /permission|not-allowed|service-not-allowed/i.test(msg) ? 
   : /network/i.test(msg) ? 'network' : 'error';
 
 // Nghe một lần, trả về danh sách câu máy đoán. onAnalyzing: gọi khi người dùng nói xong (chỉ web báo được).
-export async function listenOnce(engine, onAnalyzing) {
+// Có trình duyệt (Cốc Cốc, Brave, Opera, hoặc khi không tới được máy chủ Google) không trả kết quả cũng không báo lỗi -> tự dừng sau 15 giây.
+export function listenOnce(engine, onAnalyzing) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => { if (engine === 'native') Native.stop().catch(() => {}); else webRec?.abort(); reject(fail('timeout')); }, 15000);
+  });
+  return Promise.race([listenRaw(engine, onAnalyzing), timeout]).finally(() => clearTimeout(timer));
+}
+
+async function listenRaw(engine, onAnalyzing) {
   if (engine === 'native') {
     let p = await Native.checkPermissions();
     if (p.speechRecognition !== 'granted') p = await Native.requestPermissions();

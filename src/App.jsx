@@ -217,7 +217,8 @@ function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark }) 
 /* ---------- 2. Luyện nói ---------- */
 // Lý do lỗi hiện cho người học, theo mã lỗi từ speech.js
 const SPEECH_ERR = {
-  denied: 'App chưa được dùng micro. Vào Cài đặt → Ứng dụng → EnglishVui → Quyền → Micro để bật, hoặc chuyển sang gõ từ bên dưới.',
+  denied: 'App chưa được dùng micro. Điện thoại: Cài đặt → Ứng dụng → EnglishVui → Quyền → Micro. Máy tính: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → cho phép Micro. Hoặc chuyển sang gõ từ bên dưới.',
+  timeout: 'Trình duyệt này không trả kết quả nhận giọng nói. Hãy dùng Chrome hoặc Edge (cần mạng), hoặc chuyển sang gõ từ.',
   nospeech: 'Chưa nghe thấy gì. Bấm micro rồi đọc to, rõ hơn nhé.',
   network: 'Mất mạng: máy cần Internet để nhận giọng nói. Thử lại hoặc chuyển sang gõ từ.',
   error: 'Không nhận được giọng nói. Thử lại hoặc chuyển sang gõ từ.',

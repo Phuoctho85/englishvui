@@ -131,3 +131,252 @@ bottle|She drinks a bottle of water every day.|Mỗi ngày cô ấy uống một
 man|That man is my teacher.|Người đàn ông đó là thầy giáo của tôi.
 chicken|We had chicken and rice for lunch.|Chúng tôi ăn cơm gà vào bữa trưa.
 knife|Be careful with that sharp knife.|Cẩn thận với con dao sắc đó.
+companion|My dog is my best companion.|Con chó là người bạn đồng hành tốt nhất của tôi.
+idol|She met her idol at the concert.|Cô ấy gặp thần tượng của mình ở buổi hòa nhạc.
+inhabitant|The island has only fifty inhabitants.|Hòn đảo chỉ có năm mươi cư dân.
+buddy|He is my old school buddy.|Cậu ấy là bạn thân hồi đi học của tôi.
+nickname|My nickname at school was Bin.|Biệt danh của tôi hồi đi học là Bin.
+identity|Please show your identity card.|Vui lòng xuất trình thẻ căn cước.
+middle-aged|A middle-aged man opened the door.|Một người đàn ông trung niên ra mở cửa.
+curly|My sister has long curly hair.|Chị tôi có mái tóc xoăn dài.
+stylish|She always wears stylish clothes.|Cô ấy luôn mặc quần áo sành điệu.
+adorable|What an adorable puppy!|Chú chó con đáng yêu quá!
+talkative|He is very talkative in class.|Cậu ấy nói rất nhiều trong lớp.
+easygoing|My father is an easygoing person.|Bố tôi là người dễ tính.
+cheerful|She is always cheerful in the morning.|Buổi sáng cô ấy lúc nào cũng vui vẻ.
+hard-working|The farmers here are very hard-working.|Những người nông dân ở đây rất chăm chỉ.
+ambitious|He is young and ambitious.|Anh ấy trẻ và đầy tham vọng.
+loyal|Dogs are loyal animals.|Chó là loài vật trung thành.
+humorous|He told a humorous story.|Anh ấy kể một câu chuyện hài hước.
+nephew|My nephew is ten years old.|Cháu trai tôi mười tuổi.
+honeymoon|They went to Phu Quoc for their honeymoon.|Họ đi Phú Quốc hưởng tuần trăng mật.
+groom|The groom looked very happy.|Chú rể trông rất hạnh phúc.
+household|Every household has a television.|Hộ gia đình nào cũng có ti vi.
+affection|She shows a lot of affection for her children.|Cô ấy dành nhiều tình cảm cho các con.
+elbow|I hurt my elbow playing tennis.|Tôi bị đau khuỷu tay khi chơi quần vợt.
+wrist|She wears a watch on her left wrist.|Cô ấy đeo đồng hồ ở cổ tay trái.
+hip|Put your hands on your hips.|Đặt hai tay lên hông.
+palm|Hold the coin in your palm.|Giữ đồng xu trong lòng bàn tay.
+skeleton|We saw a dinosaur skeleton at the museum.|Chúng tôi thấy bộ xương khủng long ở bảo tàng.
+backache|Sitting all day gives me a backache.|Ngồi cả ngày khiến tôi đau lưng.
+earache|The child has an earache.|Đứa trẻ bị đau tai.
+aspirin|Take an aspirin for your headache.|Uống một viên aspirin cho đỡ đau đầu.
+pharmacy|The pharmacy closes at nine.|Nhà thuốc đóng cửa lúc chín giờ.
+clinic|She works at a small clinic.|Cô ấy làm việc ở một phòng khám nhỏ.
+nutrition|Good nutrition is important for children.|Dinh dưỡng tốt rất quan trọng với trẻ em.
+fitness|He goes to the gym to improve his fitness.|Anh ấy đến phòng tập để nâng cao thể lực.
+yoga|My mother does yoga every morning.|Mẹ tôi tập yoga mỗi sáng.
+unwell|I feel unwell today.|Hôm nay tôi thấy không khỏe.
+delighted|We are delighted to see you.|Chúng tôi rất vui được gặp bạn.
+depressed|He felt depressed after losing his job.|Anh ấy thấy chán nản sau khi mất việc.
+terrified|She is terrified of spiders.|Cô ấy cực kỳ sợ nhện.
+overjoyed|They were overjoyed at the news.|Họ vui mừng khôn xiết khi nghe tin.
+excitement|The children shouted with excitement.|Bọn trẻ hét lên vì phấn khích.
+cushion|There are two cushions on the sofa.|Có hai cái gối tựa trên ghế sô-pha.
+duvet|I need a warm duvet for winter.|Tôi cần một chiếc chăn ấm cho mùa đông.
+chest of drawers|My socks are in the chest of drawers.|Tất của tôi ở trong tủ ngăn kéo.
+heater|Turn on the heater, it's cold.|Bật máy sưởi lên, lạnh quá.
+air conditioning|The room has air conditioning.|Phòng có điều hòa.
+central heating|Our house has central heating.|Nhà chúng tôi có hệ thống sưởi.
+landlord|The landlord wants the rent today.|Chủ nhà muốn lấy tiền thuê hôm nay.
+ironing|I do the ironing on Sundays.|Tôi ủi quần áo vào Chủ nhật.
+dustbin|Put the paper in the dustbin.|Bỏ giấy vào thùng rác.
+toothpaste|We need to buy some toothpaste.|Chúng ta cần mua kem đánh răng.
+jar|There is a jar of honey on the table.|Có một lọ mật ong trên bàn.
+tin|Open a tin of tomatoes.|Mở một hộp cà chua.
+saucepan|Boil the eggs in a saucepan.|Luộc trứng trong nồi.
+razor|He uses a razor every morning.|Sáng nào anh ấy cũng dùng dao cạo.
+tissue|Do you have a tissue?|Bạn có khăn giấy không?
+messy|Your room is very messy.|Phòng của con bừa bộn quá.
+stir|Stir the soup slowly.|Khuấy súp từ từ.
+bacon|I had bacon and eggs for breakfast.|Bữa sáng tôi ăn thịt xông khói với trứng.
+lamb|We had roast lamb for dinner.|Bữa tối chúng tôi ăn thịt cừu nướng.
+shrimp|I love fried shrimp.|Tôi rất thích tôm chiên.
+salmon|Salmon is good for your health.|Cá hồi tốt cho sức khỏe.
+tuna|She made a tuna sandwich.|Cô ấy làm bánh mì kẹp cá ngừ.
+mustard|Do you want mustard on your hot dog?|Bạn có muốn cho mù tạt vào bánh mì xúc xích không?
+feast|We had a big feast at Tet.|Chúng tôi có một bữa tiệc lớn dịp Tết.
+juicy|These oranges are very juicy.|Những quả cam này rất mọng nước.
+broccoli|Children often don't like broccoli.|Trẻ con thường không thích bông cải xanh.
+cabbage|My grandmother grows cabbage in the garden.|Bà tôi trồng bắp cải trong vườn.
+cucumber|Cut the cucumber into thin slices.|Cắt dưa chuột thành lát mỏng.
+lettuce|Wash the lettuce before you eat it.|Rửa rau xà lách trước khi ăn.
+pineapple|Pineapple is sweet and a little sour.|Dứa ngọt và hơi chua.
+raspberry|She made a raspberry cake.|Cô ấy làm bánh mâm xôi.
+refreshments|Refreshments will be served after the meeting.|Sau cuộc họp sẽ có đồ ăn uống nhẹ.
+jug|Fill the jug with water.|Đổ đầy nước vào bình.
+self-service|This is a self-service restaurant.|Đây là nhà hàng tự phục vụ.
+canteen|We eat lunch in the school canteen.|Chúng tôi ăn trưa ở căng tin trường.
+bakery|The bakery sells fresh bread every morning.|Tiệm bánh bán bánh mì mới mỗi sáng.
+takeaway|Let's get a takeaway tonight.|Tối nay mua đồ ăn mang về nhé.
+grill|Grill the fish for ten minutes.|Nướng cá trong mười phút.
+saucer|Put the cup on the saucer.|Đặt tách lên đĩa lót.
+collar|The collar of his shirt is dirty.|Cổ áo sơ mi của anh ấy bị bẩn.
+pullover|Wear a pullover, it's cold outside.|Mặc áo len vào, ngoài trời lạnh đấy.
+tracksuit|He wears a tracksuit to the gym.|Anh ấy mặc bộ đồ thể thao đến phòng tập.
+gown|She wore a long white gown.|Cô ấy mặc một chiếc áo choàng dài màu trắng.
+bracelet|This bracelet is made of silver.|Chiếc vòng tay này làm bằng bạc.
+jewel|The crown is full of jewels.|Chiếc vương miện đầy đá quý.
+cotton|This shirt is made of cotton.|Chiếc áo này làm bằng vải bông.
+second-hand|I bought a second-hand bike.|Tôi mua một chiếc xe đạp cũ.
+brand-new|He has a brand-new phone.|Anh ấy có một chiếc điện thoại mới tinh.
+fasten|Please fasten your seat belt.|Vui lòng thắt dây an toàn.
+pale|You look pale. Are you OK?|Trông bạn nhợt nhạt quá. Bạn ổn chứ?
+dot|Draw a red dot in the middle.|Vẽ một chấm đỏ ở giữa.
+curve|The road has a sharp curve.|Con đường có một khúc cua gấp.
+sphere|The Earth is almost a sphere.|Trái đất gần như là một hình cầu.
+shiny|She has a shiny new car.|Cô ấy có một chiếc xe mới sáng bóng.
+plain|She likes plain white shirts.|Cô ấy thích áo sơ mi trắng trơn.
+bronze|He won a bronze medal.|Anh ấy giành huy chương đồng.
+ivory|Elephants are killed for their ivory.|Voi bị săn bắt để lấy ngà.
+jade|She wears a jade bracelet.|Cô ấy đeo vòng tay ngọc bích.
+terrific|You did a terrific job!|Bạn làm tốt lắm!
+vast|The desert is vast and empty.|Sa mạc rộng lớn và trống trải.
+shallow|The water is shallow here.|Nước ở đây nông.
+rough|The road is rough and dusty.|Con đường gồ ghề và bụi bặm.
+delicate|Be careful, the glass is delicate.|Cẩn thận, cái ly mỏng manh lắm.
+fifth|We live on the fifth floor.|Chúng tôi sống ở tầng năm.
+fortnight|I will be away for a fortnight.|Tôi sẽ đi vắng hai tuần.
+interval|There is a short interval after the first act.|Có một lúc nghỉ ngắn sau hồi một.
+annual|The school has an annual sports day.|Trường có ngày hội thể thao hằng năm.
+humid|Ho Chi Minh City is hot and humid.|Thành phố Hồ Chí Minh nóng và ẩm.
+misty|It was a cold and misty morning.|Đó là một buổi sáng lạnh và có sương.
+stormy|It was a dark and stormy night.|Đó là một đêm tối có bão.
+snowstorm|The snowstorm closed the roads.|Bão tuyết làm đường bị chặn.
+tornado|The tornado destroyed many houses.|Cơn lốc xoáy phá hủy nhiều ngôi nhà.
+rainfall|There is heavy rainfall in the south.|Miền Nam có lượng mưa lớn.
+damp|The house is cold and damp.|Ngôi nhà lạnh và ẩm thấp.
+tropical|Vietnam has a tropical climate.|Việt Nam có khí hậu nhiệt đới.
+volcano|The volcano is still active.|Ngọn núi lửa vẫn còn hoạt động.
+waterfall|We swam under the waterfall.|Chúng tôi bơi dưới thác nước.
+cliff|Don't stand too close to the cliff.|Đừng đứng quá gần vách đá.
+stream|A small stream runs behind the house.|Một con suối nhỏ chảy sau nhà.
+harbor|The boats are in the harbor.|Những chiếc thuyền đang ở bến cảng.
+reef|We saw colorful fish near the reef.|Chúng tôi thấy cá nhiều màu gần rạn san hô.
+wildlife|The park is full of wildlife.|Công viên có rất nhiều động vật hoang dã.
+habitat|Forests are the habitat of many animals.|Rừng là môi trường sống của nhiều loài vật.
+ecosystem|Pollution can damage the ecosystem.|Ô nhiễm có thể làm hại hệ sinh thái.
+conservation|They work on the conservation of sea turtles.|Họ làm công việc bảo tồn rùa biển.
+mud|The children played in the mud.|Bọn trẻ chơi trong bùn.
+moss|Moss grows on the old wall.|Rêu mọc trên bức tường cũ.
+maple|The maple leaves turn red in autumn.|Lá phong chuyển đỏ vào mùa thu.
+daisy|She picked a daisy from the garden.|Cô ấy hái một bông cúc trong vườn.
+greenhouse|We grow tomatoes in a greenhouse.|Chúng tôi trồng cà chua trong nhà kính.
+comet|We saw a comet in the night sky.|Chúng tôi thấy một sao chổi trên bầu trời đêm.
+ant|An ant is very small but strong.|Con kiến rất nhỏ nhưng khỏe.
+camel|A camel can walk for days without water.|Lạc đà có thể đi nhiều ngày không cần nước.
+gorilla|The gorilla is eating leaves.|Con khỉ đột đang ăn lá.
+beaver|A beaver builds its home in the river.|Hải ly làm tổ dưới sông.
+bull|The bull is very strong.|Con bò đực rất khỏe.
+calf|The calf is drinking milk.|Con bê đang uống sữa.
+cattle|The farmer has fifty cattle.|Người nông dân có năm mươi con gia súc.
+fur|The cat has soft white fur.|Con mèo có bộ lông trắng mềm.
+cage|The bird is singing in its cage.|Con chim đang hót trong lồng.
+herd|A herd of cows is crossing the road.|Một đàn bò đang qua đường.
+fountain|There is a fountain in the park.|Có một đài phun nước trong công viên.
+monument|We visited the monument in the city center.|Chúng tôi thăm tượng đài ở trung tâm thành phố.
+sidewalk|Walk on the sidewalk, not on the road.|Hãy đi trên vỉa hè, đừng đi dưới đường.
+crossroads|Turn left at the crossroads.|Rẽ trái ở ngã tư.
+signpost|Follow the signpost to the beach.|Đi theo biển chỉ đường ra bãi biển.
+fire station|The fire station is near my house.|Trạm cứu hỏa ở gần nhà tôi.
+studio|She works in a music studio.|Cô ấy làm việc ở một phòng thu âm.
+van|The van is full of boxes.|Chiếc xe tải nhỏ chất đầy thùng.
+ferry|We took the ferry to the island.|Chúng tôi đi phà ra đảo.
+platform|The train leaves from platform two.|Tàu chạy từ sân ga số hai.
+runway|The plane is on the runway.|Máy bay đang ở trên đường băng.
+takeoff|Please turn off your phone before takeoff.|Vui lòng tắt điện thoại trước khi cất cánh.
+terminal|Our flight leaves from terminal one.|Chuyến bay của chúng tôi khởi hành từ nhà ga số một.
+public transport|I go to work by public transport.|Tôi đi làm bằng phương tiện công cộng.
+check-in desk|Go to the check-in desk with your passport.|Mang hộ chiếu đến quầy làm thủ tục.
+luggage|How much luggage do you have?|Bạn có bao nhiêu hành lý?
+backpacker|Many backpackers visit Hoi An.|Nhiều khách du lịch ba lô đến Hội An.
+campsite|We stayed at a campsite by the lake.|Chúng tôi ở một khu cắm trại cạnh hồ.
+resort|They stayed at a beach resort.|Họ ở một khu nghỉ dưỡng ven biển.
+destination|Da Lat is a popular destination.|Đà Lạt là một điểm đến được yêu thích.
+travel agent|The travel agent booked our tickets.|Đại lý du lịch đã đặt vé cho chúng tôi.
+voyage|The voyage took three weeks.|Chuyến đi biển kéo dài ba tuần.
+safari|They went on a safari in Kenya.|Họ đi xem thú hoang ở Kenya.
+sunbathe|They like to sunbathe on the beach.|Họ thích tắm nắng trên bãi biển.
+checkout|Please pay at the checkout.|Vui lòng thanh toán ở quầy thu ngân.
+shopper|The mall is full of shoppers.|Trung tâm thương mại đầy người mua sắm.
+cashpoint|Is there a cashpoint near here?|Gần đây có cây ATM nào không?
+bank account|I want to open a bank account.|Tôi muốn mở một tài khoản ngân hàng.
+warranty|The TV has a two-year warranty.|Chiếc ti vi được bảo hành hai năm.
+academic|The academic year starts in September.|Năm học bắt đầu vào tháng Chín.
+curriculum|English is part of the school curriculum.|Tiếng Anh nằm trong chương trình học của trường.
+scholarship|She got a scholarship to study abroad.|Cô ấy nhận được học bổng du học.
+summarize|Summarize the story in three sentences.|Tóm tắt câu chuyện trong ba câu.
+revise|I need to revise for my exam.|Tôi cần ôn tập cho kỳ thi.
+economics|He studies economics at university.|Anh ấy học kinh tế ở trường đại học.
+idiom|"Piece of cake" is an English idiom.|"Piece of cake" là một thành ngữ tiếng Anh.
+accountant|My aunt is an accountant.|Cô tôi là kế toán.
+baker|The baker gets up at four every day.|Người thợ làm bánh dậy lúc bốn giờ mỗi ngày.
+builder|The builders are working on the new house.|Thợ xây đang làm ngôi nhà mới.
+hairdresser|I go to the hairdresser every month.|Tháng nào tôi cũng đi làm tóc.
+lifeguard|The lifeguard is watching the swimmers.|Nhân viên cứu hộ đang trông chừng người bơi.
+magician|The magician pulled a rabbit out of his hat.|Ảo thuật gia lôi một con thỏ ra khỏi mũ.
+politician|The politician gave a long speech.|Chính trị gia đã có một bài phát biểu dài.
+surgeon|The surgeon saved his life.|Bác sĩ phẫu thuật đã cứu sống anh ấy.
+postman|The postman brought a letter for you.|Người đưa thư mang đến cho bạn một lá thư.
+instructor|My driving instructor is very patient.|Thầy dạy lái xe của tôi rất kiên nhẫn.
+salesman|The salesman showed us a new car.|Nhân viên bán hàng cho chúng tôi xem một chiếc xe mới.
+specialist|You should see a skin specialist.|Bạn nên đi khám bác sĩ chuyên khoa da.
+agenda|What is on the agenda today?|Hôm nay chương trình họp có gì?
+CV|Please send your CV by email.|Vui lòng gửi sơ yếu lý lịch qua email.
+employment|It is hard to find employment here.|Ở đây khó tìm việc làm.
+workshop|I went to a writing workshop.|Tôi đã đi dự một buổi hội thảo về viết.
+teamwork|Good teamwork is important.|Làm việc nhóm tốt rất quan trọng.
+photocopy|Can you make a photocopy of this page?|Bạn photo giúp trang này được không?
+negotiate|They negotiated a better price.|Họ đã thương lượng được giá tốt hơn.
+qualified|She is qualified to teach English.|Cô ấy đủ trình độ dạy tiếng Anh.
+management|The new management made many changes.|Ban quản lý mới đã thay đổi nhiều thứ.
+gardening|My grandfather loves gardening.|Ông tôi rất thích làm vườn.
+pottery|She takes a pottery class on Saturdays.|Cô ấy học làm gốm vào thứ Bảy.
+craft|The village is famous for its crafts.|Ngôi làng nổi tiếng với đồ thủ công.
+sculpture|There is a stone sculpture in the garden.|Có một bức tượng đá trong vườn.
+nightlife|The city has a busy nightlife.|Thành phố có cuộc sống về đêm sôi động.
+sticker|The child put a sticker on her book.|Đứa trẻ dán hình lên sách.
+athletic|He is tall and athletic.|Anh ấy cao và khỏe mạnh.
+champion|She is the national tennis champion.|Cô ấy là nhà vô địch quần vợt quốc gia.
+competitor|There are twenty competitors in the race.|Có hai mươi đối thủ trong cuộc đua.
+referee|The referee blew the whistle.|Trọng tài thổi còi.
+league|Our team is top of the league.|Đội chúng tôi đứng đầu giải.
+boxing|He watches boxing on TV.|Anh ấy xem quyền anh trên ti vi.
+gymnastics|She has done gymnastics since she was five.|Cô bé tập thể dục dụng cụ từ năm tuổi.
+ice hockey|Ice hockey is popular in Canada.|Khúc côn cầu trên băng rất phổ biến ở Canada.
+diving|We went diving near the island.|Chúng tôi đi lặn gần hòn đảo.
+snowboard|He bought a new snowboard.|Anh ấy mua một tấm ván trượt tuyết mới.
+extreme sports|He loves extreme sports like rock climbing.|Anh ấy thích thể thao mạo hiểm như leo núi đá.
+spectator|Thousands of spectators watched the match.|Hàng nghìn khán giả đã xem trận đấu.
+teammate|She passed the ball to her teammate.|Cô ấy chuyền bóng cho đồng đội.
+soap opera|My grandma watches a soap opera every evening.|Tối nào bà tôi cũng xem phim truyền hình dài tập.
+series|I watched the whole series in a week.|Tôi xem hết cả loạt phim trong một tuần.
+headline|The news is in all the headlines today.|Tin này có trên tất cả tiêu đề báo hôm nay.
+orchestra|She plays the violin in an orchestra.|Cô ấy chơi vi-ô-lông trong một dàn nhạc.
+trumpet|He plays the trumpet in the school band.|Cậu ấy chơi kèn trumpet trong ban nhạc của trường.
+performer|The performers bowed to the audience.|Những người biểu diễn cúi chào khán giả.
+biography|I am reading a biography of Ho Chi Minh.|Tôi đang đọc tiểu sử Hồ Chí Minh.
+fantasy|She loves fantasy books about dragons.|Cô ấy thích sách giả tưởng về rồng.
+animation|Japanese animation is popular around the world.|Phim hoạt hình Nhật Bản phổ biến khắp thế giới.
+keyboard|My keyboard is not working.|Bàn phím của tôi không hoạt động.
+tablet|The kids watch cartoons on a tablet.|Bọn trẻ xem hoạt hình trên máy tính bảng.
+webcam|Turn on your webcam for the meeting.|Bật webcam lên để họp.
+social networking|Many teenagers use social networking sites.|Nhiều thanh thiếu niên dùng mạng xã hội.
+electronic|We sell electronic devices.|Chúng tôi bán thiết bị điện tử.
+video clip|She posted a funny video clip.|Cô ấy đăng một đoạn video vui.
+remote control|Where is the remote control?|Cái điều khiển từ xa đâu rồi?
+drag|Drag the file into this folder.|Kéo tệp vào thư mục này.
+stretch|Stretch your arms before you run.|Duỗi tay trước khi chạy.
+slip|Be careful not to slip on the wet floor.|Cẩn thận kẻo trượt trên sàn ướt.
+fetch|Can you fetch me a glass of water?|Bạn lấy giúp tôi một ly nước được không?
+unpack|I unpacked my suitcase at the hotel.|Tôi dỡ đồ trong va li ở khách sạn.
+persuade|She persuaded me to come.|Cô ấy thuyết phục tôi đến.
+lung|We breathe with our lungs.|Chúng ta thở bằng phổi.
+circus|The children laughed at the clowns in the circus.|Bọn trẻ cười vui với chú hề ở rạp xiếc.
+needle|She is sewing with a needle and thread.|Cô ấy đang khâu bằng kim và chỉ.
+celebrity|A famous celebrity visited our school.|Một người nổi tiếng đã đến thăm trường chúng tôi.
+gym|My father goes to the gym after work.|Bố tôi đi tập thể dục sau giờ làm.
+whale|The blue whale is the biggest animal in the world.|Cá voi xanh là loài vật lớn nhất thế giới.
+melt|The ice cream will melt in the sun.|Kem sẽ tan chảy dưới nắng.
+crow|A black crow is sitting on the fence.|Một con quạ đen đang đậu trên hàng rào.
+wing|The bird has a broken wing.|Con chim bị gãy cánh.

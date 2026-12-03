@@ -1295,3 +1295,680 @@ recently|gần đây|
 nowadays|ngày nay|
 someday|một ngày nào đó|
 forever|mãi mãi|
+#v-people|Con người|🧑
+acquaintance|người quen|
+companion|bạn đồng hành|
+gentleman|quý ông|🎩
+celebrity|người nổi tiếng|🌟
+idol|thần tượng|
+newcomer|người mới đến|
+inhabitant|cư dân|
+buddy|bạn thân|
+teen|thiếu niên|
+nickname|biệt danh|
+identity|danh tính|🪪
+signature|chữ ký|✍️
+middle-aged|trung niên|
+newborn|sơ sinh|
+mankind|nhân loại|
+#v-looks|Ngoại hình & tính cách|🪞
+bald|hói|👨‍🦲
+beard|râu|🧔
+curly|xoăn|👩‍🦱
+gorgeous|lộng lẫy|
+stylish|sành điệu|
+well-dressed|ăn mặc đẹp|
+adorable|đáng yêu|
+talkative|nói nhiều|
+easygoing|dễ tính|
+generous|hào phóng|
+honest|trung thực|
+selfish|ích kỷ|
+stubborn|bướng bỉnh|
+cheerful|vui vẻ|
+hard-working|chăm chỉ|
+ambitious|tham vọng|
+jealous|ghen tị|
+loyal|trung thành|
+careless|bất cẩn|
+curious|tò mò|
+trustworthy|đáng tin cậy|
+humorous|hài hước|
+#v-family|Gia đình & bạn bè|👨‍👩‍👧
+nephew|cháu trai (con anh chị em)|
+niece|cháu gái (con anh chị em)|
+twin|sinh đôi|👯
+marriage|hôn nhân|
+divorced|đã ly hôn|
+honeymoon|tuần trăng mật|
+groom|chú rể|🤵
+engaged|đã đính hôn|
+relative|họ hàng|
+relationship|mối quan hệ|
+household|hộ gia đình|
+babysitter|người trông trẻ|
+affection|tình cảm|
+kindness|lòng tốt|
+#v-body|Cơ thể|🖐️
+elbow|khuỷu tay|
+wrist|cổ tay|
+thumb|ngón cái|👍
+finger|ngón tay|☝️
+forehead|trán|
+heel|gót chân|
+hip|hông|
+palm|lòng bàn tay|🤚
+lung|phổi|🫁
+muscle|cơ bắp|
+skin|da|
+tongue|lưỡi|👅
+skeleton|bộ xương|💀
+breath|hơi thở|
+eyesight|thị lực|
+foot|bàn chân|🦶
+nail|móng tay|💅
+#v-health|Sức khỏe|🩺
+flu|cúm|🤧
+backache|đau lưng|
+earache|đau tai|
+cough|ho|
+sneeze|cái hắt hơi|
+bandage|băng gạc|
+ambulance|xe cứu thương|🚑
+aspirin|thuốc aspirin|💊
+prescription|đơn thuốc|📝
+pharmacy|nhà thuốc|🏪
+symptom|triệu chứng|
+infection|nhiễm trùng|
+injury|chấn thương|🤕
+illness|bệnh tật|
+disease|bệnh|
+virus|vi-rút|🦠
+surgery|phẫu thuật|
+clinic|phòng khám|🏥
+heal|lành, chữa lành|
+recover|hồi phục|
+treatment|sự điều trị|
+nutrition|dinh dưỡng|🥗
+fitness|thể lực|
+yoga|yoga|🧘
+unwell|không khỏe|
+sore|đau nhức|
+pain|cơn đau|
+painful|đau đớn|
+allergic|bị dị ứng|
+#v-feelings|Cảm xúc|😊
+amazed|kinh ngạc|😲
+annoyed|bực mình|😤
+ashamed|xấu hổ|😳
+delighted|vui sướng|😄
+depressed|chán nản|😔
+embarrassed|ngượng|😅
+exhausted|kiệt sức|😩
+frustrated|bực bội|😣
+scared|sợ hãi|😨
+terrified|khiếp sợ|😱
+overjoyed|vui mừng khôn xiết|🥳
+miserable|khổ sở|
+shocked|bị sốc|
+stressed|căng thẳng|
+thankful|biết ơn|
+hopeful|đầy hy vọng|
+proud|tự hào|
+calm|bình tĩnh|😌
+anger|sự tức giận|
+anxiety|sự lo âu|
+sadness|nỗi buồn|
+excitement|sự hào hứng|
+sympathy|sự cảm thông|
+emotion|cảm xúc|
+confidence|sự tự tin|
+courage|lòng can đảm|
+laughter|tiếng cười|
+#v-home|Nhà cửa|🏠
+basement|tầng hầm|
+ground floor|tầng trệt|
+carpet|thảm|
+curtain|rèm cửa|
+cushion|cái gối tựa|
+pillow|cái gối|
+duvet|chăn lông|
+wardrobe|tủ quần áo|
+chest of drawers|tủ ngăn kéo|
+dishwasher|máy rửa bát|
+freezer|tủ đông|🧊
+heater|máy sưởi|
+kettle|ấm đun nước|
+air conditioning|điều hòa|
+central heating|hệ thống sưởi|
+ladder|cái thang|
+brick|gạch|
+landlord|chủ nhà|
+mailbox|hộp thư|📫
+#v-chores|Việc nhà & đồ dùng|🧹
+housework|việc nhà|
+ironing|việc ủi quần áo|
+iron|bàn là|
+rubbish|rác|
+trash|rác|🗑️
+dustbin|thùng rác|
+toothpaste|kem đánh răng|
+sponge|bọt biển|🧽
+jar|cái lọ|🫙
+tin|hộp thiếc|🥫
+saucepan|nồi|
+frying pan|chảo rán|🍳
+hammer|cái búa|🔨
+needle|cây kim|🪡
+candle|cây nến|🕯️
+lighter|bật lửa|
+razor|dao cạo|🪒
+hairdryer|máy sấy tóc|
+tissue|khăn giấy|
+plug|phích cắm|🔌
+mess|sự bừa bộn|
+messy|bừa bộn|
+untidy|lộn xộn|
+fold|gấp|
+mend|vá, sửa|
+stir|khuấy|🥄
+#v-food|Đồ ăn|🍲
+bacon|thịt xông khói|🥓
+pork|thịt lợn|
+lamb|thịt cừu|
+shrimp|tôm|🦐
+salmon|cá hồi|🍣
+tuna|cá ngừ|
+pie|bánh nướng|🥧
+popcorn|bỏng ngô|🍿
+peanut|lạc|🥜
+chewing gum|kẹo cao su|
+spice|gia vị|
+mustard|mù tạt|
+flavor|hương vị|
+ingredient|nguyên liệu|
+feast|bữa tiệc lớn|
+loaf|ổ bánh mì|🍞
+tasty|ngon|😋
+spicy|cay|🌶️
+sour|chua|🍋
+bitter|đắng|
+juicy|mọng nước|
+ripe|chín|
+rotten|thối|
+frozen|đông lạnh|
+vegetarian|người ăn chay|
+appetite|sự thèm ăn|
+nutritious|bổ dưỡng|
+#v-fruitveg|Rau củ & trái cây|🥕
+broccoli|bông cải xanh|🥦
+cabbage|bắp cải|🥬
+cucumber|dưa chuột|🥒
+lettuce|rau xà lách|
+spinach|rau chân vịt|
+ginger|gừng|🫚
+pineapple|dứa|🍍
+strawberry|dâu tây|🍓
+raspberry|quả mâm xôi|
+#v-drinks|Đồ uống & nhà hàng|☕
+refreshments|đồ ăn uống nhẹ|
+jug|cái bình|
+straw|ống hút|🥤
+reservation|sự đặt chỗ|
+self-service|tự phục vụ|
+canteen|căng tin|
+bakery|tiệm bánh|🥐
+takeaway|đồ ăn mang đi|🥡
+fry|chiên|🍳
+grill|nướng vỉ|
+taste|nếm, vị|👅
+recommend|gợi ý, giới thiệu|
+saucer|đĩa lót tách|
+#v-clothes|Quần áo|👕
+boot|ủng, bốt|👢
+sandal|dép xăng-đan|👡
+sleeve|tay áo|
+collar|cổ áo|
+pullover|áo chui đầu|
+jumper|áo len|
+sweatshirt|áo nỉ|
+tracksuit|bộ đồ thể thao|
+gown|áo choàng dài|
+bracelet|vòng tay|
+necklace|vòng cổ|📿
+jewel|đá quý|💎
+purse|ví nữ|👛
+backpack|ba lô|🎒
+silk|lụa|
+cotton|vải bông|
+fashionable|hợp thời trang|
+old-fashioned|lỗi thời|
+second-hand|đồ cũ|
+brand-new|mới tinh|
+fasten|thắt, cài|
+#v-colors|Màu sắc & hình dạng|🎨
+navy blue|xanh hải quân|
+pale|nhợt nhạt|
+stripe|sọc|
+dot|chấm|
+curve|đường cong|
+angle|góc|📐
+circular|hình tròn|
+sphere|hình cầu|🔮
+shiny|sáng bóng|✨
+plain|trơn, giản dị|
+vivid|sống động|
+bronze|đồng|🥉
+ivory|ngà voi|
+jade|ngọc bích|
+#v-describe|Tính từ mô tả|📏
+amazing|tuyệt vời|
+awesome|tuyệt đỉnh|
+incredible|khó tin|
+terrific|cực kỳ tốt|
+horrible|kinh khủng|
+weird|kỳ quặc|
+ordinary|bình thường|
+typical|điển hình|
+unique|độc đáo|
+rare|hiếm|
+huge|khổng lồ|
+tiny|tí hon|
+vast|rộng lớn|
+narrow|hẹp|
+steep|dốc|
+shallow|nông|
+sharp|sắc, nhọn|
+rough|thô ráp|
+solid|rắn chắc|
+delicate|mỏng manh|
+valuable|có giá trị|
+precious|quý giá|
+useless|vô dụng|
+reasonable|hợp lý|
+ridiculous|lố bịch|
+obvious|rõ ràng|
+complicated|phức tạp|
+available|có sẵn|
+essential|thiết yếu|
+impressive|ấn tượng|
+spectacular|ngoạn mục|
+temporary|tạm thời|
+permanent|lâu dài|
+#v-numbers|Số đếm|🔢
+dozen|một tá|
+percent|phần trăm|
+total|tổng cộng|
+maximum|tối đa|
+minimum|tối thiểu|
+quantity|số lượng|
+amount|lượng|
+mile|dặm|
+pound|bảng Anh, pao|💷
+fifth|thứ năm|
+calculate|tính toán|
+measure|đo|📏
+calculator|máy tính bỏ túi|🧮
+#v-time|Thời gian|⏰
+fortnight|hai tuần|
+era|thời đại|
+deadline|hạn chót|⏳
+routine|thói quen hằng ngày|
+interval|khoảng thời gian|
+overnight|qua đêm|
+annual|hằng năm|
+monthly|hằng tháng|
+previous|trước đó|
+current|hiện tại|
+sunrise|bình minh|🌅
+sunset|hoàng hôn|🌇
+occasion|dịp|
+#v-weather|Thời tiết|🌦️
+forecast|dự báo|
+climate|khí hậu|
+humid|ẩm ướt|
+freezing|lạnh cóng|🥶
+frost|sương giá|
+misty|có sương|
+stormy|có bão|
+snowstorm|bão tuyết|🌨️
+tornado|lốc xoáy|🌪️
+lightning|tia chớp|⚡
+thunder|sấm|🌩️
+rainfall|lượng mưa|
+damp|ẩm thấp|
+mild|ôn hòa|
+tropical|nhiệt đới|🌴
+melt|tan chảy|🫠
+#v-nature|Thiên nhiên|🌳
+ocean|đại dương|🌊
+volcano|núi lửa|🌋
+waterfall|thác nước|
+cave|hang động|
+cliff|vách đá|
+jungle|rừng rậm|
+rainforest|rừng mưa nhiệt đới|
+pond|ao|
+stream|suối|
+horizon|đường chân trời|
+harbor|bến cảng|⚓
+reef|rạn san hô|🪸
+wildlife|động vật hoang dã|
+habitat|môi trường sống|
+ecosystem|hệ sinh thái|
+conservation|bảo tồn|
+mud|bùn|
+moss|rêu|
+maple|cây phong|🍁
+daisy|hoa cúc|🌼
+crop|mùa màng|🌾
+greenhouse|nhà kính|
+universe|vũ trụ|🌌
+comet|sao chổi|☄️
+satellite|vệ tinh|🛰️
+#v-animals|Động vật|🐾
+ant|kiến|🐜
+camel|lạc đà|🐪
+crow|con quạ|🐦‍⬛
+dolphin|cá heo|🐬
+giraffe|hươu cao cổ|🦒
+gorilla|khỉ đột|🦍
+kitten|mèo con|🐈
+mosquito|con muỗi|🦟
+parrot|con vẹt|🦜
+puppy|chó con|🐕
+spider|con nhện|🕷️
+turtle|con rùa|🐢
+whale|cá voi|🐳
+beaver|hải ly|🦫
+bull|bò đực|🐂
+calf|con bê|
+cattle|gia súc|
+wing|cánh|🪽
+fur|lông thú|
+horn|sừng|
+cage|cái lồng|
+herd|đàn (gia súc)|
+#v-town|Thành phố & địa điểm|🏙️
+avenue|đại lộ|
+district|quận|
+neighborhood|khu phố|🏘️
+skyscraper|nhà chọc trời|🏙️
+fountain|đài phun nước|⛲
+monument|tượng đài|🗽
+sidewalk|vỉa hè|
+crossroads|ngã tư|
+signpost|biển chỉ đường|🪧
+fire station|trạm cứu hỏa|🚒
+gym|phòng tập thể dục|🏋️
+studio|phòng thu, xưởng|
+region|vùng|
+mayor|thị trưởng|
+#v-transport|Giao thông|🚌
+vehicle|phương tiện|
+van|xe tải nhỏ|🚐
+lorry|xe tải|🚛
+motorcycle|xe máy|🏍️
+ferry|phà|⛴️
+railway|đường sắt|🛤️
+platform|sân ga|
+runway|đường băng|🛬
+takeoff|cất cánh|🛫
+terminal|nhà ga sân bay|
+traffic jam|tắc đường|
+public transport|giao thông công cộng|
+engine|động cơ|
+fuel|nhiên liệu|⛽
+parking|chỗ đỗ xe|🅿️
+helmet|mũ bảo hiểm|⛑️
+crash|va chạm|💥
+departure|sự khởi hành|
+arrival|sự đến nơi|
+check-in desk|quầy làm thủ tục|
+#v-travel|Du lịch|✈️
+passport|hộ chiếu|🛂
+visa|thị thực|
+luggage|hành lý|🧳
+baggage|hành lý|
+backpacker|khách du lịch ba lô|
+campsite|khu cắm trại|🏕️
+tent|lều|⛺
+hostel|nhà nghỉ giá rẻ|
+resort|khu nghỉ dưỡng|🏝️
+destination|điểm đến|📍
+souvenir|quà lưu niệm|
+booking|sự đặt chỗ|
+travel agent|đại lý du lịch|
+tourism|ngành du lịch|
+voyage|chuyến đi biển|🚢
+safari|chuyến đi săn ảnh|🦓
+customs|hải quan|🛃
+duty-free|miễn thuế|
+postcard|bưu thiếp|
+sunbathe|tắm nắng|🏖️
+scenic|có cảnh đẹp|
+#v-shopping|Mua sắm & tiền|🛍️
+discount|giảm giá|🏷️
+refund|hoàn tiền|
+queue|hàng người xếp|
+checkout|quầy thanh toán|
+shopper|người mua sắm|
+goods|hàng hóa|
+cashpoint|cây ATM|🏧
+bank account|tài khoản ngân hàng|
+debt|khoản nợ|
+tax|thuế|
+income|thu nhập|
+expense|chi phí|
+luxury|xa xỉ|
+warranty|bảo hành|
+package|gói hàng|
+delivery|sự giao hàng|🚚
+afford|đủ tiền mua|
+owe|nợ|
+currency|tiền tệ|💱
+#v-school|Trường học|🏫
+academic|học thuật|
+assignment|bài tập|
+curriculum|chương trình học|
+examination|kỳ thi|
+graduate|người tốt nghiệp|
+graduation|lễ tốt nghiệp|
+lecture|bài giảng|
+laboratory|phòng thí nghiệm|🧪
+professor|giáo sư|
+pupil|học sinh|
+scholarship|học bổng|
+spelling|chính tả|
+translate|dịch|
+summarize|tóm tắt|
+memorize|học thuộc|
+revise|ôn tập|
+biology|sinh học|🧬
+chemistry|hóa học|⚗️
+physics|vật lý|
+geography|địa lý|🌍
+economics|kinh tế học|
+literature|văn học|
+philosophy|triết học|
+alphabet|bảng chữ cái|🔤
+phrase|cụm từ|
+idiom|thành ngữ|
+#v-jobs|Nghề nghiệp|👷
+accountant|kế toán|
+architect|kiến trúc sư|
+artist|nghệ sĩ|🧑‍🎨
+baker|thợ làm bánh|
+butcher|người bán thịt|
+builder|thợ xây|
+designer|nhà thiết kế|
+detective|thám tử|🕵️
+firefighter|lính cứu hỏa|🧑‍🚒
+hairdresser|thợ làm tóc|
+journalist|nhà báo|
+librarian|thủ thư|
+lifeguard|nhân viên cứu hộ|
+magician|ảo thuật gia|🪄
+mechanic|thợ máy|🧑‍🔧
+poet|nhà thơ|
+politician|chính trị gia|
+president|tổng thống, chủ tịch|
+surgeon|bác sĩ phẫu thuật|
+vet|bác sĩ thú y|
+postman|người đưa thư|
+instructor|người hướng dẫn|
+salesman|nhân viên bán hàng|
+specialist|chuyên gia|
+#v-office|Công việc & văn phòng|💼
+agenda|chương trình họp|
+application|đơn xin|
+career|sự nghiệp|
+CV|sơ yếu lý lịch|
+employment|việc làm|
+unemployed|thất nghiệp|
+workplace|nơi làm việc|
+workshop|hội thảo|
+teamwork|làm việc nhóm|
+presentation|bài thuyết trình|
+document|tài liệu|
+photocopy|bản photo|
+negotiate|đàm phán|
+promotion|sự thăng chức|
+profession|nghề nghiệp|
+qualified|đủ trình độ|
+experienced|có kinh nghiệm|
+responsibility|trách nhiệm|
+management|sự quản lý|
+firm|công ty|
+full-time|toàn thời gian|
+part-time|bán thời gian|
+hire|thuê|
+#v-hobbies|Sở thích|🎯
+gardening|làm vườn|🪴
+knit|đan len|🧶
+jogging|chạy bộ|
+pottery|làm gốm|🏺
+puzzle|trò xếp hình|🧩
+circus|rạp xiếc|🎪
+firework|pháo hoa|🎆
+craft|đồ thủ công|
+sculpture|tác phẩm điêu khắc|🗿
+nightlife|cuộc sống về đêm|
+blog|blog|
+sticker|hình dán|
+#v-sports|Thể thao|⚽
+athletic|khỏe mạnh, thể thao|
+champion|nhà vô địch|🥇
+competitor|đối thủ|
+compete|thi đấu|
+goalkeeper|thủ môn|🧤
+referee|trọng tài|
+score|tỉ số|
+tournament|giải đấu|
+league|giải, liên đoàn|
+victory|chiến thắng|
+defeat|đánh bại|
+race|cuộc đua|🏁
+boxing|quyền anh|🥊
+gymnastics|thể dục dụng cụ|🤸
+ice hockey|khúc côn cầu trên băng|🏒
+ice skating|trượt băng|⛸️
+diving|lặn|🤿
+windsurfing|lướt ván buồm|
+snowboard|ván trượt tuyết|🏂
+extreme sports|thể thao mạo hiểm|
+spectator|khán giả|
+swimmer|vận động viên bơi|
+teammate|đồng đội|
+#v-media|Âm nhạc & phim ảnh|🎬
+actress|nữ diễn viên|
+comedian|diễn viên hài|
+comedy|phim hài|😂
+documentary|phim tài liệu|
+thriller|phim giật gân|
+science fiction|khoa học viễn tưởng|👽
+soap opera|phim truyền hình dài tập|
+series|loạt phim|
+channel|kênh|
+broadcast|chương trình phát sóng|📡
+headline|tiêu đề báo|
+poetry|thơ ca|
+orchestra|dàn nhạc|
+choir|dàn hợp xướng|
+jazz|nhạc jazz|🎷
+flute|sáo|🪈
+trumpet|kèn trumpet|🎺
+guitarist|người chơi ghi-ta|
+performer|người biểu diễn|
+biography|tiểu sử|
+fantasy|giả tưởng|🧚
+tale|truyện kể|
+animation|hoạt hình|
+#v-tech|Công nghệ & liên lạc|💻
+keyboard|bàn phím|⌨️
+password|mật khẩu|🔐
+upload|tải lên|
+update|cập nhật|
+delete|xóa|
+install|cài đặt|
+device|thiết bị|
+tablet|máy tính bảng|
+webcam|webcam|
+monitor|màn hình|
+network|mạng|
+social networking|mạng xã hội|
+electronic|điện tử|
+digital|kỹ thuật số|
+robot|người máy|🤖
+video clip|đoạn video|
+remote control|điều khiển từ xa|
+electricity|điện|
+switch|công tắc|
+#v-verbs1|Động từ hằng ngày|🏃
+grab|chộp lấy|
+lift|nâng lên|
+drag|kéo lê|
+toss|tung|
+shake|lắc|
+stretch|duỗi, kéo căng|
+slip|trượt|
+rush|vội vàng|
+escape|trốn thoát|
+dig|đào|
+feed|cho ăn|
+fetch|đi lấy về|
+unpack|dỡ đồ|
+wake|thức dậy|
+rest|nghỉ ngơi|
+knock|gõ cửa|
+press|nhấn|
+touch|chạm|
+wave|vẫy tay|👋
+shout|hét lên|
+scream|la hét|
+stare|nhìn chằm chằm|
+glance|liếc nhìn|
+#v-verbs2|Động từ suy nghĩ & giao tiếp|💬
+recognize|nhận ra|
+persuade|thuyết phục|
+convince|làm cho tin|
+insist|khăng khăng|
+deny|phủ nhận|
+refuse|từ chối|
+reject|bác bỏ|
+respond|đáp lại|
+announce|thông báo|
+mention|đề cập|
+recall|nhớ lại|
+suppose|cho rằng|
+assume|giả định|
+intend|định làm|
+hesitate|do dự|
+ignore|phớt lờ|
+forgive|tha thứ|
+congratulate|chúc mừng|
+inform|thông báo cho|
+warn|cảnh báo|
+prove|chứng minh|
+deserve|xứng đáng|
+observe|quan sát|
