@@ -1,0 +1,129 @@
+surname|What is your surname?|Họ của bạn là gì?
+male|The male lion has a big mane.|Sư tử đực có bờm to.
+female|Most of the nurses here are female.|Phần lớn y tá ở đây là nữ.
+handsome|Her brother is tall and handsome.|Anh trai cô ấy cao và đẹp trai.
+slim|She is slim because she runs every day.|Cô ấy mảnh mai vì ngày nào cũng chạy bộ.
+clever|That was a clever idea.|Đó là một ý tưởng thông minh.
+dishonest|It is dishonest to copy a friend's homework.|Chép bài tập của bạn là không trung thực.
+grandpa|My grandpa tells funny stories.|Ông tôi kể những câu chuyện vui.
+grandchild|She has one grandchild.|Bà ấy có một đứa cháu.
+grandson|Her grandson is five years old.|Cháu trai của bà ấy năm tuổi.
+granddaughter|His granddaughter loves to sing.|Cháu gái của ông ấy thích hát.
+cousin|My cousin lives in Da Nang.|Anh họ tôi sống ở Đà Nẵng.
+partner|She is my business partner.|Cô ấy là đối tác kinh doanh của tôi.
+pal|He has been my pal since school.|Cậu ấy là bạn thân của tôi từ thời đi học.
+celebration|We had a big celebration for Tet.|Chúng tôi tổ chức một buổi mừng Tết lớn.
+chin|He has a small scar on his chin.|Anh ấy có một vết sẹo nhỏ ở cằm.
+sweat|I sweat a lot in summer.|Mùa hè tôi đổ mồ hôi rất nhiều.
+overweight|The doctor said I am a little overweight.|Bác sĩ nói tôi hơi thừa cân.
+drugstore|You can buy medicine at the drugstore.|Bạn có thể mua thuốc ở hiệu thuốc.
+anxious|She feels anxious before every exam.|Cô ấy thấy lo âu trước mỗi kỳ thi.
+mood|He is in a good mood today.|Hôm nay anh ấy đang vui.
+stove|The soup is on the stove.|Nồi súp đang ở trên bếp.
+armchair|Grandpa is sleeping in the armchair.|Ông đang ngủ trên ghế bành.
+tidy|Please keep your room tidy.|Hãy giữ phòng của con gọn gàng.
+washing-up|I will do the washing-up after dinner.|Tôi sẽ rửa bát sau bữa tối.
+soap|Wash your hands with soap.|Hãy rửa tay bằng xà phòng.
+toothbrush|I need a new toothbrush.|Tôi cần một bàn chải đánh răng mới.
+mug|He drinks coffee from a big mug.|Anh ấy uống cà phê bằng một chiếc cốc to.
+container|Put the food in a plastic container.|Hãy cho thức ăn vào hộp nhựa.
+supper|We had a light supper at nine.|Chúng tôi ăn bữa tối nhẹ lúc chín giờ.
+snack|I usually have a snack at four.|Tôi thường ăn vặt lúc bốn giờ.
+sausage|The children love grilled sausages.|Bọn trẻ rất thích xúc xích nướng.
+biscuit|Would you like a biscuit with your tea?|Bạn có muốn ăn bánh quy với trà không?
+omelet|I made an omelet for breakfast.|Tôi làm trứng tráng cho bữa sáng.
+curry|This chicken curry is very spicy.|Món cà ri gà này rất cay.
+carrot|Rabbits like to eat carrots.|Thỏ thích ăn cà rốt.
+garlic|Add some garlic to the pan.|Cho một ít tỏi vào chảo.
+pea|She does not like green peas.|Cô ấy không thích đậu Hà Lan.
+soda|Can I have a can of soda?|Cho tôi một lon nước ngọt được không?
+soft drink|Too many soft drinks are bad for your teeth.|Uống quá nhiều nước ngọt không tốt cho răng.
+waitress|The waitress brought us the menu.|Cô phục vụ mang thực đơn tới cho chúng tôi.
+chef|The chef cooks very good pho.|Đầu bếp nấu phở rất ngon.
+tip|We left a tip for the waiter.|Chúng tôi để lại tiền boa cho người phục vụ.
+napkin|Could I have a napkin, please?|Cho tôi xin một chiếc khăn ăn được không?
+grilled|I would like the grilled fish.|Tôi muốn món cá nướng.
+barbecue|We had a barbecue in the garden.|Chúng tôi tổ chức tiệc nướng ngoài vườn.
+scarf|She wears a red scarf in winter.|Mùa đông cô ấy quàng khăn đỏ.
+swimsuit|Don't forget your swimsuit.|Đừng quên mang đồ bơi nhé.
+earring|She lost one earring at the party.|Cô ấy làm rơi một chiếc bông tai ở bữa tiệc.
+perfume|This perfume smells like roses.|Nước hoa này có mùi hoa hồng.
+make-up|She does not wear make-up to school.|Cô ấy không trang điểm khi đi học.
+loose|These pants are too loose for me.|Cái quần này quá rộng với tôi.
+golden|The cat has golden eyes.|Con mèo có đôi mắt màu vàng óng.
+awful|The weather was awful yesterday.|Hôm qua thời tiết thật tệ.
+fantastic|The concert was fantastic!|Buổi hòa nhạc thật tuyệt!
+soft|The bed is very soft.|Cái giường rất êm.
+sixteen|My sister is sixteen years old.|Em gái tôi mười sáu tuổi.
+seventy|My grandmother is seventy.|Bà tôi bảy mươi tuổi.
+quarter|It is a quarter past seven.|Bây giờ là bảy giờ mười lăm.
+weekday|The shop is open every weekday.|Cửa hàng mở cửa vào mọi ngày trong tuần.
+July|My birthday is in July.|Sinh nhật tôi vào tháng Bảy.
+November|It often rains in November.|Tháng Mười một trời hay mưa.
+rainy|I stay at home on rainy days.|Những ngày mưa tôi ở nhà.
+snowy|It was a cold and snowy night.|Đó là một đêm lạnh và có tuyết.
+thunderstorm|There was a thunderstorm last night.|Tối qua có giông bão.
+breeze|A cool breeze came from the sea.|Một làn gió mát thổi từ biển vào.
+leaf|A leaf fell from the tree.|Một chiếc lá rơi từ trên cây xuống.
+lily|The white lily smells sweet.|Hoa huệ trắng có mùi thơm ngọt.
+sunflower|The sunflower turns to the sun.|Hoa hướng dương quay về phía mặt trời.
+recycle|We recycle paper and bottles.|Chúng tôi tái chế giấy và chai lọ.
+natural|This juice is made from natural fruit.|Nước ép này làm từ trái cây tự nhiên.
+pet|Do you have a pet?|Bạn có nuôi thú cưng không?
+feather|The bird has blue feathers.|Con chim có lông màu xanh.
+chimpanzee|The chimpanzee is eating a banana.|Con tinh tinh đang ăn chuối.
+police station|The police station is next to the bank.|Đồn cảnh sát ở cạnh ngân hàng.
+palace|The king lives in a big palace.|Nhà vua sống trong một cung điện lớn.
+tower|We climbed to the top of the tower.|Chúng tôi leo lên đỉnh tháp.
+downtown|Let's take a bus downtown.|Chúng ta đi xe buýt vào trung tâm thành phố nhé.
+gallery|The gallery has many old paintings.|Phòng trưng bày có nhiều bức tranh cổ.
+stadium|The stadium was full of fans.|Sân vận động chật kín người hâm mộ.
+playground|The children are in the playground.|Bọn trẻ đang ở sân chơi.
+tram|You can take the tram to the museum.|Bạn có thể đi xe điện tới bảo tàng.
+fare|How much is the bus fare?|Vé xe buýt bao nhiêu tiền?
+wheel|The bike has a broken wheel.|Chiếc xe đạp bị hỏng một bánh.
+lane|Stay in the right lane.|Hãy đi ở làn bên phải.
+escalator|Take the escalator to the second floor.|Đi thang cuốn lên tầng hai.
+guidebook|The guidebook says the museum opens at nine.|Sách hướng dẫn nói bảo tàng mở cửa lúc chín giờ.
+overseas|Many students want to study overseas.|Nhiều sinh viên muốn du học.
+cruise|They went on a cruise for their holiday.|Họ đi du thuyền vào kỳ nghỉ.
+explore|We want to explore the old town.|Chúng tôi muốn khám phá khu phố cổ.
+hike|We went on a long hike in the mountains.|Chúng tôi đi bộ đường dài trên núi.
+department store|She bought a coat at the department store.|Cô ấy mua một chiếc áo khoác ở cửa hàng bách hóa.
+grocery store|Is there a grocery store near here?|Gần đây có cửa hàng tạp hóa nào không?
+receipt|Can I have a receipt, please?|Cho tôi xin biên lai được không?
+bargain|This jacket was a real bargain.|Chiếc áo khoác này đúng là món hời.
+brand|What brand is your phone?|Điện thoại của bạn hiệu gì?
+half-price|All shoes are half-price today.|Hôm nay tất cả giày đều giảm nửa giá.
+learner|This book is for English learners.|Cuốn sách này dành cho người học tiếng Anh.
+quiz|We have a short quiz every Friday.|Thứ Sáu nào chúng tôi cũng có bài kiểm tra ngắn.
+paragraph|Read the first paragraph.|Hãy đọc đoạn văn đầu tiên.
+ruler|Can I borrow your ruler?|Cho mình mượn cây thước được không?
+reporter|The reporter asked many questions.|Phóng viên đã hỏi rất nhiều câu.
+clerk|The clerk gave me a form.|Nhân viên đưa cho tôi một tờ đơn.
+businessman|He is a successful businessman.|Ông ấy là một doanh nhân thành đạt.
+receptionist|Ask the receptionist for your key.|Hãy hỏi lễ tân để lấy chìa khóa.
+astronaut|She wants to be an astronaut.|Cô bé muốn trở thành phi hành gia.
+athlete|He is a fast athlete.|Anh ấy là một vận động viên chạy nhanh.
+editor|The editor checked my article.|Biên tập viên đã kiểm tra bài báo của tôi.
+cleaner|The cleaner comes every morning.|Người dọn dẹp đến vào mỗi buổi sáng.
+barber|I go to the barber once a month.|Mỗi tháng tôi đi cắt tóc một lần.
+occupation|Please write your occupation here.|Vui lòng ghi nghề nghiệp của bạn ở đây.
+staff|The hotel staff are very friendly.|Nhân viên khách sạn rất thân thiện.
+apply|I want to apply for this job.|Tôi muốn nộp đơn xin việc này.
+bonus|Everyone got a bonus at the end of the year.|Cuối năm mọi người đều được thưởng.
+kite|The children are flying a kite.|Bọn trẻ đang thả diều.
+board game|Let's play a board game tonight.|Tối nay chơi cờ bàn đi.
+hockey|They play hockey on ice.|Họ chơi khúc côn cầu trên băng.
+rugby|Rugby is popular in New Zealand.|Bóng bầu dục rất phổ biến ở New Zealand.
+surfing|He goes surfing every weekend.|Cuối tuần nào anh ấy cũng đi lướt sóng.
+contest|She won the singing contest.|Cô ấy thắng cuộc thi hát.
+championship|Our team won the championship.|Đội chúng tôi đã giành chức vô địch.
+drum|He plays the drum in a band.|Anh ấy chơi trống trong một ban nhạc.
+classical music|My father enjoys classical music.|Bố tôi thích nhạc cổ điển.
+rhythm|Clap your hands to the rhythm.|Hãy vỗ tay theo nhịp.
+horror|I don't like horror movies.|Tôi không thích phim kinh dị.
+superstar|He became a superstar at twenty.|Anh ấy trở thành siêu sao lúc hai mươi tuổi.
+text message|I sent her a text message.|Tôi đã gửi cho cô ấy một tin nhắn.
+envelope|Put the letter in the envelope.|Hãy cho lá thư vào phong bì.
+especially|I love fruit, especially mangoes.|Tôi thích trái cây, đặc biệt là xoài.

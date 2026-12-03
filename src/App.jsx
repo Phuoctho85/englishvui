@@ -1,85 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Volume2, RotateCw, ChevronLeft, ChevronRight, Flame, Trophy, Layers, Puzzle, Headphones, Shuffle, Award, Baby, Briefcase, Check, X, Sparkles, Gauge, RefreshCw, Star, Download } from 'lucide-react';
-
-/* ---------- Dữ liệu bài học ---------- */
-const W = (e, w, ipa, vi, ex, exVi) => ({ e, w, ipa, vi, ex, exVi });
-
-const DATA = {
-  kids: [
-    { id: 'animals', name: 'Động vật', icon: '🦁', words: [
-      W('🐱', 'cat', '/kæt/', 'con mèo', 'The cat is sleeping on the sofa.', 'Con mèo đang ngủ trên ghế sô-pha.'),
-      W('🐶', 'dog', '/dɔːɡ/', 'con chó', 'My dog likes to run.', 'Con chó của tớ thích chạy.'),
-      W('🐘', 'elephant', '/ˈɛləfənt/', 'con voi', 'The elephant has a long nose.', 'Con voi có cái vòi dài.'),
-      W('🦁', 'lion', '/ˈlaɪən/', 'sư tử', 'The lion is very strong.', 'Sư tử rất khỏe.'),
-      W('🐰', 'rabbit', '/ˈræbɪt/', 'con thỏ', 'The rabbit eats carrots.', 'Con thỏ ăn cà rốt.'),
-      W('🐟', 'fish', '/fɪʃ/', 'con cá', 'The fish can swim fast.', 'Con cá bơi rất nhanh.'),
-      W('🐦', 'bird', '/bɜːrd/', 'con chim', 'A bird is singing in the tree.', 'Một chú chim đang hót trên cây.'),
-      W('🐵', 'monkey', '/ˈmʌŋki/', 'con khỉ', 'The monkey loves bananas.', 'Con khỉ rất thích chuối.'),
-    ] },
-    { id: 'colors', name: 'Màu sắc', icon: '🌈', words: [
-      W('🔴', 'red', '/rɛd/', 'màu đỏ', 'The apple is red.', 'Quả táo màu đỏ.'),
-      W('🔵', 'blue', '/bluː/', 'màu xanh dương', 'The sky is blue.', 'Bầu trời màu xanh.'),
-      W('🟢', 'green', '/ɡriːn/', 'màu xanh lá', 'The grass is green.', 'Cỏ màu xanh lá.'),
-      W('🟡', 'yellow', '/ˈjɛloʊ/', 'màu vàng', 'The sun is yellow.', 'Mặt trời màu vàng.'),
-      W('🟠', 'orange', '/ˈɔːrɪndʒ/', 'màu cam', 'I have an orange ball.', 'Tớ có một quả bóng màu cam.'),
-      W('🟣', 'purple', '/ˈpɜːrpəl/', 'màu tím', 'She likes purple flowers.', 'Bạn ấy thích hoa màu tím.'),
-      W('⚫', 'black', '/blæk/', 'màu đen', 'My cat is black.', 'Con mèo của tớ màu đen.'),
-      W('⚪', 'white', '/waɪt/', 'màu trắng', 'The snow is white.', 'Tuyết màu trắng.'),
-    ] },
-    { id: 'toys', name: 'Đồ chơi', icon: '🧸', words: [
-      W('⚽', 'ball', '/bɔːl/', 'quả bóng', "Let's play with the ball.", 'Cùng chơi bóng nào.'),
-      W('🧸', 'teddy bear', '/ˈtɛdi bɛr/', 'gấu bông', 'I hug my teddy bear.', 'Tớ ôm gấu bông của tớ.'),
-      W('🪁', 'kite', '/kaɪt/', 'con diều', 'We fly a kite in the park.', 'Chúng tớ thả diều ở công viên.'),
-      W('🤖', 'robot', '/ˈroʊbɑːt/', 'người máy', 'My robot can dance.', 'Người máy của tớ biết nhảy.'),
-      W('🧱', 'blocks', '/blɑːks/', 'khối xếp hình', 'I build a tower with blocks.', 'Tớ xây tháp bằng khối xếp hình.'),
-      W('🧩', 'puzzle', '/ˈpʌzəl/', 'trò ghép hình', 'This puzzle is fun.', 'Trò ghép hình này vui quá.'),
-      W('🪀', 'yo-yo', '/ˈjoʊjoʊ/', 'con quay yo-yo', 'Can you play with a yo-yo?', 'Bạn có biết chơi yo-yo không?'),
-      W('🥁', 'drum', '/drʌm/', 'cái trống', 'He plays the drum.', 'Bạn ấy chơi trống.'),
-    ] },
-    { id: 'school', name: 'Trường học', icon: '🏫', words: [
-      W('📕', 'book', '/bʊk/', 'quyển sách', 'I read a book every day.', 'Ngày nào tớ cũng đọc sách.'),
-      W('✏️', 'pencil', '/ˈpɛnsəl/', 'bút chì', 'Can I borrow your pencil?', 'Cho tớ mượn bút chì nhé?'),
-      W('👩‍🏫', 'teacher', '/ˈtiːtʃər/', 'giáo viên', 'My teacher is very kind.', 'Cô giáo của tớ rất hiền.'),
-      W('🎒', 'bag', '/bæɡ/', 'cặp sách', 'My bag is heavy.', 'Cặp sách của tớ nặng quá.'),
-      W('📏', 'ruler', '/ˈruːlər/', 'thước kẻ', 'I draw a line with a ruler.', 'Tớ kẻ đường thẳng bằng thước.'),
-      W('✂️', 'scissors', '/ˈsɪzərz/', 'cái kéo', 'Be careful with the scissors.', 'Cẩn thận với cái kéo nhé.'),
-      W('⏰', 'clock', '/klɑːk/', 'đồng hồ', 'The clock is on the wall.', 'Đồng hồ treo trên tường.'),
-      W('💻', 'computer', '/kəmˈpjuːtər/', 'máy tính', 'We use a computer in class.', 'Chúng tớ dùng máy tính trong lớp.'),
-    ] },
-  ],
-  adults: [
-    { id: 'work', name: 'Công việc', icon: '💼', words: [
-      W('📅', 'deadline', '/ˈdɛdlaɪn/', 'hạn chót', 'We need to meet the deadline by Friday.', 'Chúng ta cần kịp hạn chót trước thứ Sáu.'),
-      W('🗓️', 'schedule a meeting', '/ˈskɛdʒuːl ə ˈmiːtɪŋ/', 'sắp xếp cuộc họp', 'Can we schedule a meeting for next Monday?', 'Mình có thể hẹn họp vào thứ Hai tới không?'),
-      W('📨', 'follow up', '/ˈfɑːloʊ ʌp/', 'liên hệ lại, theo dõi tiếp', 'I will follow up with the client tomorrow.', 'Tôi sẽ liên hệ lại với khách hàng vào ngày mai.'),
-      W('🤝', 'on the same page', '/ɑːn ðə seɪm peɪdʒ/', 'hiểu ý nhau, cùng quan điểm', "Let's make sure we are on the same page.", 'Hãy chắc rằng chúng ta hiểu ý nhau.'),
-      W('📞', 'touch base', '/tʌtʃ beɪs/', 'trao đổi nhanh', "Let's touch base after lunch.", 'Trao đổi nhanh sau bữa trưa nhé.'),
-      W('📊', 'workload', '/ˈwɜːrkloʊd/', 'khối lượng công việc', 'My workload is heavy this week.', 'Tuần này tôi nhiều việc quá.'),
-      W('🚀', 'take the lead', '/teɪk ðə liːd/', 'dẫn dắt, chủ trì', 'She will take the lead on this project.', 'Cô ấy sẽ dẫn dắt dự án này.'),
-      W('↩️', 'get back to you', '/ɡɛt bæk tə juː/', 'phản hồi lại bạn', "I'll get back to you by email.", 'Tôi sẽ phản hồi bạn qua email.'),
-    ] },
-    { id: 'travel', name: 'Du lịch', icon: '✈️', words: [
-      W('🛄', 'check in', '/tʃɛk ɪn/', 'làm thủ tục', 'We need to check in two hours early.', 'Chúng ta cần làm thủ tục sớm hai tiếng.'),
-      W('🎫', 'boarding pass', '/ˈbɔːrdɪŋ pæs/', 'thẻ lên máy bay', 'Please show your boarding pass at the gate.', 'Vui lòng xuất trình thẻ lên máy bay tại cửa.'),
-      W('🔁', 'round trip', '/raʊnd trɪp/', 'khứ hồi', 'I booked a round trip ticket to Da Nang.', 'Tôi đã đặt vé khứ hồi đi Đà Nẵng.'),
-      W('🏨', 'book a room', '/bʊk ə ruːm/', 'đặt phòng', 'I would like to book a room for two nights.', 'Tôi muốn đặt phòng hai đêm.'),
-      W('🗺️', 'sightseeing', '/ˈsaɪtsiːɪŋ/', 'tham quan', 'We went sightseeing in the old town.', 'Chúng tôi đi tham quan phố cổ.'),
-      W('⏳', 'delayed', '/dɪˈleɪd/', 'bị hoãn', 'Our flight was delayed by an hour.', 'Chuyến bay của chúng tôi bị hoãn một tiếng.'),
-      W('💱', 'currency exchange', '/ˈkɜːrənsi ɪksˈtʃeɪndʒ/', 'quầy đổi tiền', 'Where is the nearest currency exchange?', 'Quầy đổi tiền gần nhất ở đâu?'),
-      W('🧳', 'luggage', '/ˈlʌɡɪdʒ/', 'hành lý', 'My luggage is too heavy.', 'Hành lý của tôi nặng quá.'),
-    ] },
-    { id: 'daily', name: 'Đời sống', icon: '🏠', words: [
-      W('☕', 'grab a coffee', '/ɡræb ə ˈkɔːfi/', 'đi uống cà phê', 'Do you want to grab a coffee later?', 'Lát nữa đi uống cà phê không?'),
-      W('🛒', 'run errands', '/rʌn ˈɛrəndz/', 'đi lo việc vặt', 'I have to run some errands this afternoon.', 'Chiều nay tôi phải đi lo vài việc vặt.'),
-      W('🚇', 'commute', '/kəˈmjuːt/', 'quãng đường đi làm', 'My commute takes forty minutes.', 'Tôi mất bốn mươi phút để đi làm.'),
-      W('💬', 'catch up', '/kætʃ ʌp/', 'hàn huyên, cập nhật tin', "Let's catch up this weekend.", 'Cuối tuần này gặp nhau hàn huyên nhé.'),
-      W('🏋️', 'work out', '/wɜːrk aʊt/', 'tập thể dục', 'I work out three times a week.', 'Tôi tập thể dục ba lần một tuần.'),
-      W('😌', 'take it easy', '/teɪk ɪt ˈiːzi/', 'thư giãn, bình tĩnh', 'Take it easy, everything will be fine.', 'Bình tĩnh nào, mọi chuyện sẽ ổn thôi.'),
-      W('👍', 'no worries', '/noʊ ˈwɜːriz/', 'không sao đâu', 'No worries, I can help you.', 'Không sao đâu, tôi giúp bạn được.'),
-      W('🛏️', 'sleep in', '/sliːp ɪn/', 'ngủ nướng', 'I like to sleep in on Sundays.', 'Tôi thích ngủ nướng vào Chủ nhật.'),
-    ] },
-  ],
-};
+import {
+  Volume2, RotateCw, ChevronLeft, ChevronRight, Flame, Trophy, Layers,
+  Puzzle, Headphones, Shuffle, Award, Baby, Briefcase, Check, X,
+  Sparkles, Gauge, RefreshCw, Star, Download, Mic, MicOff, Bookmark, BookmarkCheck, Loader2, Keyboard
+} from 'lucide-react';
+import { detectEngine, listenOnce, stopListening, isMatch, norm } from './speech';
+import { DATA } from './data';
 
 const BADGES = [
   { id: 'first', e: '🌱', name: 'Khởi đầu', desc: 'Nhận XP đầu tiên', ok: s => s.xp > 0 },
@@ -91,6 +17,7 @@ const BADGES = [
   { id: 'match', e: '🧩', name: 'Bậc thầy ghép', desc: 'Hoàn thành 3 lượt ghép cặp', ok: s => s.stats.match >= 3 },
   { id: 'ears', e: '👂', name: 'Đôi tai thính', desc: 'Nghe đúng 20 lần', ok: s => s.stats.listen >= 20 },
   { id: 'builder', e: '🏗️', name: 'Kiến trúc sư câu', desc: 'Xếp đúng 10 câu', ok: s => s.stats.sentences >= 10 },
+  { id: 'speaker', e: '🎙️', name: 'Giọng đọc vàng', desc: 'Phát âm chuẩn 10 từ', ok: s => (s.stats.speech || 0) >= 10 },
 ];
 
 const PRAISE = ['Great job!', 'Awesome!', 'Well done!', 'Super!', 'You did it!'];
@@ -99,7 +26,10 @@ const PRAISE = ['Great job!', 'Awesome!', 'Well done!', 'Super!', 'You did it!']
 const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
 const dayKey = (d = new Date()) => d.toDateString();
-const load = () => { try { return JSON.parse(localStorage.getItem('ev-progress')) || null; } catch { return null; } };
+// Hồ sơ đầu tiên ('me') giữ key cũ để không mất tiến độ đã học trước khi có nhiều hồ sơ
+const profKey = id => id === 'me' ? 'ev-progress' : `ev-progress-${id}`;
+const loadJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const load = id => loadJSON(profKey(id), null);
 
 function speak(text, rate = 1) {
   const s = window.speechSynthesis;
@@ -123,7 +53,7 @@ function tone(freq, at, dur, type = 'sine', vol = 0.15) {
     g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
     o.connect(g).connect(ac.destination);
     o.start(t0); o.stop(t0 + dur);
-  } catch { /* trình duyệt không hỗ trợ Web Audio: bỏ qua hiệu ứng */ }
+  } catch { /* Bỏ qua nếu trình duyệt chặn */ }
 }
 const sfx = {
   ok: () => { tone(660, 0, 0.12); tone(880, 0.1, 0.2); },
@@ -132,6 +62,7 @@ const sfx = {
   tap: () => tone(400, 0, 0.05, 'triangle', 0.06),
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.3, 'triangle', 0.12)),
   badge: () => [784, 988, 1175].forEach((f, i) => tone(f, i * 0.09, 0.25)),
+  listen: () => tone(587, 0, 0.15, 'sine', 0.1),
 };
 
 /* ---------- Giao diện theo chế độ ---------- */
@@ -163,7 +94,9 @@ const CSS = `
 .shake{animation:shake .3s 2}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .35s ease-out}
-@media (prefers-reduced-motion: reduce){.shake,.pop{animation:none}*{transition:none!important}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(239,68,68,0.5)}70%{box-shadow:0 0 0 16px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.pulse-mic{animation:pulseRing 1.5s infinite}
+@media (prefers-reduced-motion: reduce){.shake,.pop,.pulse-mic,.animate-spin{animation:none}*{transition:none!important}}
 button:focus-visible,[role=button]:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 `;
 
@@ -179,7 +112,7 @@ function Bar({ value, t, label }) {
 function SpeakBtn({ text, rate, t, kids, label = 'Nghe phát âm' }) {
   return (
     <button aria-label={label} title={label} onClick={e => { e.stopPropagation(); speak(text, rate); }}
-      className={`${kids ? 'w-14 h-14 bg-sky-400 text-white shadow-[0_4px_0_#0284c7]' : 'w-11 h-11 bg-blue-50 text-blue-600 hover:bg-blue-100'} rounded-full inline-flex items-center justify-center shrink-0`}>
+      className={`${kids ? 'w-14 h-14 bg-sky-400 text-white shadow-[0_4px_0_#0284c7]' : 'w-11 h-11 bg-blue-50 text-blue-600 hover:bg-blue-100'} rounded-full inline-flex items-center justify-center shrink-0 transition active:scale-95`}>
       <Volume2 size={kids ? 28 : 20} />
     </button>
   );
@@ -223,12 +156,14 @@ function Fireworks({ burst }) {
 }
 
 /* ---------- 1. Flashcard ---------- */
-function Flashcards({ words, t, kids, rate, award }) {
+function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark }) {
   const [i, setI] = useState(0);
   const [flip, setFlip] = useState(false);
   const seen = useRef(new Set());
   useEffect(() => { setI(0); setFlip(false); }, [words]);
   const w = words[i];
+  const isBookmarked = bookmarks.includes(w.w);
+
   const toggle = () => {
     sfx.flip(); setFlip(f => !f);
     if (!seen.current.has(w.w)) { seen.current.add(w.w); award(2, 'cards'); }
@@ -238,10 +173,16 @@ function Flashcards({ words, t, kids, rate, award }) {
     const k = e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   });
+
   return (
     <div className="flex flex-col items-center gap-5">
-      <div className="w-full max-w-md flex items-center gap-3 text-sm font-semibold opacity-80">
-        <span className="whitespace-nowrap">{i + 1}/{words.length}</span><Bar value={(i + 1) / words.length} t={t} label="Tiến độ thẻ" />
+      <div className="w-full max-w-md flex items-center justify-between gap-3 text-sm font-semibold opacity-80">
+        <span className="whitespace-nowrap">{i + 1}/{words.length}</span>
+        <Bar value={(i + 1) / words.length} t={t} label="Tiến độ thẻ" />
+        <button onClick={() => toggleBookmark(w.w)} className="p-1 rounded-full hover:bg-slate-200/50" aria-pressed={isBookmarked}
+          aria-label={isBookmarked ? `Bỏ lưu ${w.w}` : `Lưu từ ${w.w}`} title={isBookmarked ? 'Bỏ lưu' : 'Lưu từ này'}>
+          {isBookmarked ? <BookmarkCheck className="text-amber-500 fill-amber-500" size={22} /> : <Bookmark className="opacity-60" size={22} />}
+        </button>
       </div>
       <div className="[perspective:1200px] w-full max-w-md h-[22rem] sm:h-96 cursor-pointer" role="button" tabIndex={0}
         aria-label={flip ? 'Lật về mặt trước' : 'Lật xem nghĩa'} onClick={toggle} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle())}>
@@ -273,7 +214,121 @@ function Flashcards({ words, t, kids, rate, award }) {
   );
 }
 
-/* ---------- 2. Ghép cặp ---------- */
+/* ---------- 2. Luyện nói ---------- */
+// Lý do lỗi hiện cho người học, theo mã lỗi từ speech.js
+const SPEECH_ERR = {
+  denied: 'App chưa được dùng micro. Vào Cài đặt → Ứng dụng → EnglishVui → Quyền → Micro để bật, hoặc chuyển sang gõ từ bên dưới.',
+  nospeech: 'Chưa nghe thấy gì. Bấm micro rồi đọc to, rõ hơn nhé.',
+  network: 'Mất mạng: máy cần Internet để nhận giọng nói. Thử lại hoặc chuyển sang gõ từ.',
+  error: 'Không nhận được giọng nói. Thử lại hoặc chuyển sang gõ từ.',
+};
+
+function SpeechLab({ words, t, kids, rate, award, celebrate }) {
+  const [i, setI] = useState(0);
+  const [engine, setEngine] = useState(undefined); // undefined: đang kiểm tra, null: không có -> gõ từ
+  const [typing, setTyping] = useState(false);
+  const [phase, setPhase] = useState('idle'); // idle | listening | analyzing | ok | bad | fail
+  const [heard, setHeard] = useState('');
+  const [err, setErr] = useState('');
+  const [typed, setTyped] = useState('');
+  const [bonus, setBonus] = useState(0);
+  const scored = useRef(new Set()); // mỗi từ chỉ cộng XP một lần
+  const w = words[i];
+
+  useEffect(() => { detectEngine().then(setEngine); }, []);
+  useEffect(() => { setI(0); }, [words]);
+  useEffect(() => { setPhase('idle'); setHeard(''); setTyped(''); }, [w]);
+  useEffect(() => () => engine && stopListening(engine), [engine]);
+
+  const typeMode = engine === null || typing;
+  const busy = phase === 'listening' || phase === 'analyzing';
+
+  const judge = (ok, said, stat) => {
+    setHeard(said);
+    setPhase(ok ? 'ok' : 'bad');
+    setBonus(0);
+    if (!ok) return sfx.bad();
+    sfx.ok();
+    if (!scored.current.has(w.w)) { const xp = stat === 'speech' ? 15 : 10; scored.current.add(w.w); setBonus(xp); award(xp, stat); celebrate(); }
+  };
+
+  const record = async () => {
+    if (busy) { stopListening(engine); return; }
+    setPhase('listening'); setHeard(''); sfx.listen();
+    try {
+      const list = await listenOnce(engine, () => setPhase('analyzing'));
+      judge(isMatch(list, w.w), list[0], 'speech');
+    } catch (e) {
+      setErr(SPEECH_ERR[e.code] || SPEECH_ERR.error); setPhase('fail');
+    }
+  };
+
+  const checkTyped = e => {
+    e.preventDefault();
+    if (norm(typed)) judge(isMatch([typed], w.w), typed, 'listen');
+  };
+
+  const done = phase === 'ok' || phase === 'bad';
+
+  return (
+    <div className="flex flex-col items-center gap-5 max-w-md mx-auto">
+      <div className="w-full flex items-center gap-3 text-sm font-semibold opacity-80">
+        <span className="whitespace-nowrap">Từ {i + 1}/{words.length}</span>
+        <Bar value={(i + 1) / words.length} t={t} label="Tiến độ luyện nói" />
+      </div>
+
+      <div className={`${t.card} w-full p-6 sm:p-8 flex flex-col items-center text-center gap-3`}>
+        <div className={t.emoji} aria-hidden="true">{w.e}</div>
+        <div className={t.h}>{w.w}</div>
+        <p className="text-sm opacity-60">{w.ipa} — {w.vi}</p>
+        <SpeakBtn text={w.w} rate={rate} t={t} kids={kids} label="Nghe mẫu" />
+
+        {engine === undefined ? (
+          <Loader2 className="animate-spin opacity-50 mt-4" aria-label="Đang kiểm tra micro" />
+        ) : typeMode ? (
+          <form onSubmit={checkTyped} className="w-full mt-3 space-y-2">
+            <p className="text-sm opacity-70">
+              {engine === null ? 'Máy này chưa nhận được giọng nói. ' : ''}Nghe mẫu, đọc to theo, rồi gõ lại từ để kiểm tra:
+            </p>
+            <div className="flex gap-2">
+              <input value={typed} onChange={e => setTyped(e.target.value)} disabled={phase === 'ok'} autoCapitalize="none" autoCorrect="off" spellCheck={false}
+                aria-label="Gõ từ vừa nghe" placeholder="Gõ từ tiếng Anh…"
+                className={`flex-1 min-w-0 px-3 py-2 border-2 ${kids ? 'rounded-2xl text-lg border-sky-200' : 'rounded-lg border-slate-300'} focus:outline-none focus:border-blue-500`} />
+              <button className={t.btn} disabled={!typed.trim() || phase === 'ok'}>Kiểm tra</button>
+            </div>
+            {engine && <button type="button" onClick={() => { setTyping(false); setPhase('idle'); }} className="text-sm underline opacity-70 inline-flex items-center gap-1"><Mic size={14} /> Quay lại nói</button>}
+          </form>
+        ) : (
+          <div className="mt-3 flex flex-col items-center gap-2">
+            <button onClick={record} disabled={phase === 'analyzing'} aria-label={busy ? 'Dừng nghe' : 'Bấm để đọc'}
+              className={`w-20 h-20 rounded-full flex items-center justify-center text-white transition ${phase === 'listening' ? 'bg-rose-500 pulse-mic' : phase === 'analyzing' ? 'bg-amber-400' : kids ? 'bg-sky-400 hover:bg-sky-500 shadow-[0_4px_0_#0284c7]' : 'bg-blue-600 hover:bg-blue-700'}`}>
+              {phase === 'listening' ? <MicOff size={36} /> : phase === 'analyzing' ? <Loader2 size={36} className="animate-spin" /> : <Mic size={36} />}
+            </button>
+            <p className="text-sm font-medium opacity-70" aria-live="polite">
+              {phase === 'listening' ? 'Đang nghe… đọc to từ này!' : phase === 'analyzing' ? 'Đang phân tích…' : 'Chạm vào micro và đọc to'}
+            </p>
+            <button onClick={() => { setTyping(true); setPhase('idle'); }} className="text-sm underline opacity-70 inline-flex items-center gap-1"><Keyboard size={14} /> Không nói được? Gõ từ</button>
+          </div>
+        )}
+
+        {phase === 'fail' && <p role="alert" className="w-full mt-1 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm pop">{err}</p>}
+        {done && (
+          <div role="status" className={`mt-1 p-3 rounded-xl w-full pop ${phase === 'ok' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-800 shake'}`}>
+            <p className="font-bold inline-flex items-center gap-1">
+              {phase === 'ok' ? <><Check size={18} /> {kids ? 'Giỏi quá!' : 'Chính xác!'}{bonus > 0 && ` +${bonus} XP`}</> : <><X size={18} /> Chưa đúng, thử lại nhé!</>}
+            </p>
+            {heard && <p className="text-xs opacity-75 mt-1">{typeMode ? 'Bạn gõ' : 'Máy nghe được'}: “{heard}”</p>}
+            {phase === 'bad' && !typeMode && <p className="text-xs opacity-75 mt-1">Mẹo: đọc rõ cả âm cuối, hoặc nói cả cụm “{w.w.includes(' ') ? w.w : `a ${w.w}`}”.</p>}
+          </div>
+        )}
+      </div>
+
+      <button className={`${t.btn} inline-flex items-center gap-1`} disabled={busy} onClick={() => setI(n => (n + 1) % words.length)}>Từ tiếp theo <ChevronRight size={18} /></button>
+    </div>
+  );
+}
+
+/* ---------- 3. Ghép cặp ---------- */
 function WordMatch({ words, t, kids, rate, award, celebrate }) {
   const [round, setRound] = useState(0);
   const set = useMemo(() => shuffle(words).slice(0, kids ? 4 : 5), [words, round]);
@@ -318,7 +373,7 @@ function WordMatch({ words, t, kids, rate, award, celebrate }) {
   );
 }
 
-/* ---------- 3. Nghe & chọn ---------- */
+/* ---------- 4. Nghe & chọn ---------- */
 function ListenPick({ words, t, kids, rate, award, celebrate }) {
   const make = () => shuffle(words).slice(0, Math.min(8, words.length)).map(target => ({ target, opts: shuffle([target, ...shuffle(words.filter(x => x !== target)).slice(0, 3)]) }));
   const [qs, setQs] = useState(make);
@@ -380,7 +435,7 @@ function ListenPick({ words, t, kids, rate, award, celebrate }) {
   );
 }
 
-/* ---------- 4. Xếp chữ thành câu ---------- */
+/* ---------- 5. Xếp chữ thành câu ---------- */
 function SentenceBuilder({ words, t, kids, rate, award, celebrate }) {
   const [round, setRound] = useState(0);
   const list = useMemo(() => shuffle(words).slice(0, 5), [words, round]);
@@ -444,10 +499,17 @@ function SentenceBuilder({ words, t, kids, rate, award, celebrate }) {
   );
 }
 
-/* ---------- 5. Thành tích ---------- */
-function Achievements({ prog, t, kids }) {
+/* ---------- 6. Thành tích & Sổ tay ---------- */
+function Achievements({ prog, t, kids, bookmarks, toggleBookmark }) {
   const level = Math.floor(prog.xp / 100) + 1;
-  const rows = [['Thẻ đã lật', prog.stats.cards], ['Lượt ghép xong', prog.stats.match], ['Nghe đúng', prog.stats.listen], ['Câu xếp đúng', prog.stats.sentences]];
+  const rows = [
+    ['Thẻ đã lật', prog.stats.cards],
+    ['Lượt ghép xong', prog.stats.match],
+    ['Nghe đúng', prog.stats.listen],
+    ['Câu xếp đúng', prog.stats.sentences],
+    ['Phát âm chuẩn', prog.stats.speech || 0],
+  ];
+
   return (
     <div className="space-y-6">
       <div className={`${t.card} p-6 grid sm:grid-cols-3 gap-6 items-center`}>
@@ -457,10 +519,25 @@ function Achievements({ prog, t, kids }) {
           <div className="mt-2"><Bar value={(prog.xp % 100) / 100} t={t} label="Tiến độ lên cấp" /></div>
           <p className="text-sm opacity-60 mt-1">{100 - (prog.xp % 100)} XP nữa để lên cấp {level + 1}</p>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:col-span-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:col-span-2">
           {rows.map(([k, v]) => <div key={k} className={`${kids ? 'bg-sky-50 rounded-2xl' : 'bg-slate-50 rounded-lg'} p-3`}><p className="text-xs opacity-60">{k}</p><p className="text-2xl font-bold">{v}</p></div>)}
         </div>
       </div>
+
+      {bookmarks.length > 0 && (
+        <div className={`${t.card} p-6`}>
+          <h2 className="text-xl font-bold mb-3 flex items-center gap-2"><Bookmark className="text-amber-500" /> Sổ tay từ vựng đã lưu ({bookmarks.length})</h2>
+          <div className="flex flex-wrap gap-2">
+            {bookmarks.map(word => (
+              <span key={word} className={`inline-flex items-center gap-1.5 px-3 py-1.5 ${kids ? 'rounded-full bg-amber-100 text-amber-900 font-bold' : 'rounded-md bg-slate-100 text-slate-800 text-sm font-medium'}`}>
+                {word}
+                <button onClick={() => toggleBookmark(word)} className="opacity-50 hover:opacity-100" aria-label={`Bỏ lưu ${word}`}><X size={14} /></button>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {BADGES.map(b => {
           const got = b.ok(prog);
@@ -474,31 +551,117 @@ function Achievements({ prog, t, kids }) {
           );
         })}
       </div>
+      <p className="text-xs opacity-60">Nguồn dữ liệu: The CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tokyo University of Foreign Studies · Câu ví dụ từ Tatoeba (tatoeba.org, CC BY 2.0 FR) · Phiên âm từ CMU Pronouncing Dictionary.</p>
     </div>
   );
 }
 
-/* ---------- Ứng dụng ---------- */
+/* ---------- Ứng dụng chính ---------- */
 const TABS = [
   { id: 'cards', name: 'Flashcard', Icon: Layers },
+  { id: 'speak', name: 'Luyện nói', Icon: Mic },
   { id: 'match', name: 'Ghép cặp', Icon: Puzzle },
   { id: 'listen', name: 'Nghe & Chọn', Icon: Headphones },
   { id: 'build', name: 'Xếp câu', Icon: Shuffle },
   { id: 'badges', name: 'Thành tích', Icon: Award },
 ];
-const EMPTY = { mode: 'kids', xp: 0, streak: 0, last: null, stats: { cards: 0, match: 0, listen: 0, sentences: 0 } };
+const EMPTY = { mode: 'kids', xp: 0, streak: 0, last: null, bookmarks: [], stats: { cards: 0, match: 0, listen: 0, sentences: 0, speech: 0 } };
+
+const AVATARS = ['🦉', '🐱', '🐶', '🐼', '🦊', '🐸', '🐯', '🐰', '🦄', '🐙', '🚀', '⚽'];
+const MEDALS = ['🥇', '🥈', '🥉'];
+
+/* ---------- Hồ sơ người học & bảng xếp hạng (lưu trên máy) ---------- */
+function Profiles({ t, kids, learners, me, onSelect, onAdd, onRemove, onClose }) {
+  const [name, setName] = useState('');
+  const [avatar, setAvatar] = useState(AVATARS[1]);
+  useEffect(() => { const k = e => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
+  const ranked = learners.map(l => ({ ...l, p: { ...EMPTY, ...load(l.id) } })).sort((a, b) => b.p.xp - a.p.xp);
+  const add = e => { e.preventDefault(); if (name.trim()) { onAdd(name.trim().slice(0, 20), avatar); setName(''); } };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-end sm:items-center justify-center p-3" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label="Người học" onClick={e => e.stopPropagation()}
+        className={`${t.card} w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 pop`}>
+        <div className="flex items-center justify-between">
+          <h2 className={`${kids ? 'text-2xl font-extrabold' : 'text-lg font-bold'}`}>Ai đang học? · Bảng xếp hạng</h2>
+          <button onClick={onClose} aria-label="Đóng" className="p-2 rounded-full hover:bg-slate-100"><X size={20} /></button>
+        </div>
+        <ul className="space-y-2">
+          {ranked.map((l, i) => (
+            <li key={l.id} className={`flex items-center gap-2 p-2 border-2 ${kids ? 'rounded-2xl' : 'rounded-lg'} ${l.id === me.id ? (kids ? 'border-orange-400 bg-orange-50' : 'border-blue-600 bg-blue-50') : 'border-slate-200'}`}>
+              <span className="w-7 text-center" aria-label={`Hạng ${i + 1}`}>{MEDALS[i] || i + 1}</span>
+              <button onClick={() => onSelect(l.id)} aria-current={l.id === me.id} className="flex-1 min-w-0 flex items-center gap-2 text-left">
+                <span className="text-3xl" aria-hidden="true">{l.avatar}</span>
+                <span className="min-w-0">
+                  <span className="block font-bold truncate">{l.name}</span>
+                  <span className="block text-xs opacity-60">Lv. {Math.floor(l.p.xp / 100) + 1} · {l.p.xp} XP · 🔥 {l.p.last === dayKey() || l.p.last === dayKey(new Date(Date.now() - 864e5)) ? l.p.streak : 0} ngày</span>
+                </span>
+              </button>
+              {learners.length > 1 && (
+                <button onClick={() => window.confirm(`Xóa ${l.name} và toàn bộ tiến độ học? Không khôi phục được.`) && onRemove(l.id)}
+                  aria-label={`Xóa ${l.name}`} className="p-2 opacity-40 hover:opacity-100"><X size={16} /></button>
+              )}
+            </li>
+          ))}
+        </ul>
+        <form onSubmit={add} className="space-y-2 border-t pt-4">
+          <p className="text-sm font-semibold opacity-70">Thêm người học</p>
+          <div className="flex flex-wrap gap-1" role="radiogroup" aria-label="Ảnh đại diện">
+            {AVATARS.map(a => (
+              <button type="button" key={a} role="radio" aria-checked={avatar === a} onClick={() => setAvatar(a)}
+                className={`text-2xl w-10 h-10 rounded-full ${avatar === a ? 'bg-sky-100 ring-2 ring-sky-400' : 'hover:bg-slate-100'}`}>{a}</button>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            <input value={name} onChange={e => setName(e.target.value)} maxLength={20} placeholder="Tên (vd: Bé Na)" aria-label="Tên người học"
+              className={`flex-1 min-w-0 px-3 py-2 border-2 ${kids ? 'rounded-2xl border-sky-200' : 'rounded-lg border-slate-300'} focus:outline-none focus:border-blue-500`} />
+            <button className={t.btn} disabled={!name.trim()}>Thêm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
-  const [prog, setProg] = useState(() => ({ ...EMPTY, ...load() }));
+  const [learners, setLearners] = useState(() => loadJSON('ev-learners', [{ id: 'me', name: 'Bạn', avatar: '🦉' }]));
+  const [cur, setCur] = useState(() => loadJSON('ev-current', 'me'));
+  const [open, setOpen] = useState(false);
+  const me = learners.find(l => l.id === cur) || learners[0];
+  useEffect(() => { try { localStorage.setItem('ev-learners', JSON.stringify(learners)); localStorage.setItem('ev-current', JSON.stringify(me.id)); } catch { /* đầy bộ nhớ */ } }, [learners, me.id]);
+
+  const profiles = {
+    learners, me, onClose: () => setOpen(false),
+    onSelect: id => { setCur(id); setOpen(false); },
+    onAdd: (name, avatar) => { const id = Date.now().toString(36); setLearners(ls => [...ls, { id, name, avatar }]); setCur(id); setOpen(false); },
+    onRemove: id => { try { localStorage.removeItem(profKey(id)); } catch { /* bỏ qua */ } setLearners(ls => ls.filter(l => l.id !== id)); },
+  };
+  // key: đổi người học thì dựng lại toàn bộ app với tiến độ của người đó
+  return <Learner key={me.id} me={me} open={open} onOpen={() => setOpen(true)} profiles={profiles} />;
+}
+
+const LEVELS = [{ name: 'Dễ', icon: '🌱' }, { name: 'Vừa', icon: '🌿' }, { name: 'Khó', icon: '🌳' }];
+// Bỏ dấu để gõ "dong vat" cũng tìm ra "Động vật"
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+function Learner({ me, open, onOpen, profiles }) {
+  const [prog, setProg] = useState(() => ({ ...EMPTY, ...load(me.id) }));
   const kids = prog.mode === 'kids';
   const t = THEMES[prog.mode];
   const topics = DATA[prog.mode];
   const [topicId, setTopicId] = useState(topics[0].id);
   const topic = topics.find(x => x.id === topicId) || topics[0];
+  // Từ nhập có sẵn lv (theo CEFR-J); 16 chủ đề tự soạn chưa có thì chia theo vị trí: 8 từ đầu Dễ, 6 Vừa, 6 Khó
+  const byLv = useMemo(() => LEVELS.map((_, k) => topic.words.filter((w, i) => (w.lv ?? (i < 8 ? 0 : i < 14 ? 1 : 2)) === k)), [topic]);
+  const lvl = byLv[prog.lvl || 0].length ? prog.lvl || 0 : byLv.findIndex(x => x.length);
+  const words = byLv[lvl];
+  const [q, setQ] = useState('');
+  const shown = q ? topics.filter(tp => fold(tp.name + ' ' + tp.words.map(w => w.w + ' ' + w.vi).join(' ')).includes(fold(q))) : topics;
   const [tab, setTab] = useState('cards');
   const [rate, setRate] = useState(kids ? 0.7 : 1);
   const [burst, setBurst] = useState(0);
   const [toast, setToast] = useState(null);
+
   // PWA: Chrome/Edge trên Android và laptop báo có thể cài thì hiện nút "Cài app"
   const [pwa, setPwa] = useState(null);
   useEffect(() => {
@@ -511,7 +674,7 @@ export default function App() {
   const installApp = () => { pwa.prompt().catch(() => {}); setPwa(null); };
   const earned = useRef(new Set(BADGES.filter(b => b.ok(prog)).map(b => b.id)));
 
-  useEffect(() => { try { localStorage.setItem('ev-progress', JSON.stringify(prog)); } catch { /* bộ nhớ bị chặn: vẫn chạy bình thường */ } }, [prog]);
+  useEffect(() => { try { localStorage.setItem(profKey(me.id), JSON.stringify(prog)); } catch { /* Bỏ qua nếu lỗi */ } }, [prog]);
   useEffect(() => { setTopicId(DATA[prog.mode][0].id); setRate(prog.mode === 'kids' ? 0.7 : 1); }, [prog.mode]);
   useEffect(() => {
     const fresh = BADGES.filter(b => b.ok(prog) && !earned.current.has(b.id));
@@ -521,16 +684,23 @@ export default function App() {
     const id = setTimeout(() => setToast(null), 3200);
     return () => clearTimeout(id);
   }, [prog]);
-  // Lấy danh sách giọng sớm (Chrome nạp giọng bất đồng bộ)
+
   useEffect(() => { window.speechSynthesis && window.speechSynthesis.getVoices(); }, []);
 
   const award = (xp, stat) => setProg(p => {
     const today = dayKey(), yest = dayKey(new Date(Date.now() - 864e5));
     const streak = p.last === today ? p.streak : p.last === yest ? p.streak + 1 : 1;
-    return { ...p, xp: p.xp + xp, streak, last: today, stats: { ...p.stats, [stat]: p.stats[stat] + 1 } };
+    return { ...p, xp: p.xp + xp, streak, last: today, stats: { ...p.stats, [stat]: (p.stats[stat] || 0) + 1 } };
   });
+
+  const toggleBookmark = word => setProg(p => {
+    const b = p.bookmarks || [];
+    return { ...p, bookmarks: b.includes(word) ? b.filter(x => x !== word) : [...b, word] };
+  });
+
   const celebrate = () => { setBurst(b => b + 1); sfx.win(); if (kids) setTimeout(() => speak('Excellent! You are a star!', rate), 400); };
-  const props = { words: topic.words, t, kids, rate, award, celebrate };
+  const bookmarks = prog.bookmarks || [];
+  const props = { words, t, kids, rate, award, celebrate, bookmarks, toggleBookmark };
   const level = Math.floor(prog.xp / 100) + 1;
   const streakAlive = prog.last === dayKey() || prog.last === dayKey(new Date(Date.now() - 864e5));
 
@@ -541,9 +711,12 @@ export default function App() {
 
       <header className={`${t.bar} sticky top-0 z-40`}>
         <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 mr-auto">
-            <span className={`${kids ? 'text-3xl' : 'text-2xl'}`} aria-hidden="true">{kids ? '🦉' : <Sparkles className="text-blue-600" />}</span>
-            <span className={`${kids ? 'text-2xl font-extrabold' : 'text-lg font-bold'}`}>EnglishVui</span>
+          <div className="flex items-center gap-2 mr-auto min-w-0">
+            <span className={`hidden sm:inline ${kids ? 'text-2xl font-extrabold' : 'text-lg font-bold'}`}>{!kids && <Sparkles className="inline text-blue-600 mr-1" />}EnglishVui</span>
+            <button onClick={onOpen} aria-label={`Người học: ${me.name}. Đổi người học hoặc xem xếp hạng`}
+              className={`inline-flex items-center gap-1.5 min-w-0 pl-1 pr-3 py-1 font-bold ${kids ? 'rounded-full bg-white/25 hover:bg-white/35 text-lg' : 'rounded-lg border border-slate-200 hover:bg-slate-100 text-sm'}`}>
+              <span className={kids ? 'text-3xl' : 'text-2xl'} aria-hidden="true">{me.avatar}</span><span className="truncate max-w-[8rem]">{me.name}</span>
+            </button>
           </div>
           <div className="flex items-center gap-3 text-sm font-bold">
             <span className="inline-flex items-center gap-1" title="Điểm kinh nghiệm"><Star size={18} className={kids ? 'text-yellow-200 fill-yellow-200' : 'text-amber-500 fill-amber-500'} />{prog.xp} XP</span>
@@ -575,12 +748,28 @@ export default function App() {
       <main className="max-w-5xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6">
         <aside className="space-y-4">
           <div>
-            <p className="text-sm font-semibold opacity-60 mb-2">{kids ? 'Chủ đề' : 'Ngữ cảnh'}</p>
-            <div className="flex lg:flex-col gap-2 overflow-x-auto pb-1">
-              {topics.map(tp => (
+            <p className="text-sm font-semibold opacity-60 mb-2">{kids ? 'Chủ đề' : 'Ngữ cảnh'} ({topics.length})</p>
+            {topics.length > 10 && (
+              <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Tìm chủ đề hoặc từ…" aria-label="Tìm chủ đề hoặc từ"
+                className={`w-full mb-2 px-3 py-2 border ${kids ? 'rounded-2xl border-sky-200' : 'rounded-lg border-slate-200'} bg-white text-sm`} />
+            )}
+            {!shown.length && <p className="text-sm opacity-60">Không tìm thấy.</p>}
+            <div className="flex lg:flex-col gap-2 overflow-x-auto lg:max-h-[45vh] lg:overflow-y-auto pb-1">
+              {shown.map(tp => (
                 <button key={tp.id} onClick={() => setTopicId(tp.id)} aria-pressed={tp.id === topic.id}
                   className={`shrink-0 inline-flex items-center gap-2 text-left ${kids ? 'rounded-2xl border-4 px-4 py-2 text-lg font-bold' : 'rounded-lg border px-3 py-2 text-sm font-medium'} ${tp.id === topic.id ? (kids ? 'border-orange-400 bg-orange-50' : 'border-slate-900 bg-white') : (kids ? 'border-transparent bg-white' : 'border-slate-200 bg-white hover:border-slate-400')}`}>
                   <span className={kids ? 'text-2xl' : 'text-lg'} aria-hidden="true">{tp.icon}</span>{tp.name}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="text-sm font-semibold opacity-60 mb-2">Cấp độ</p>
+            <div className="flex gap-2" role="radiogroup" aria-label="Cấp độ">
+              {LEVELS.map((L, k) => byLv[k].length > 0 && (
+                <button key={k} role="radio" aria-checked={lvl === k} onClick={() => { sfx.tap(); setProg(p => ({ ...p, lvl: k })); }}
+                  className={`flex-1 px-2 py-2 font-bold ${kids ? 'rounded-2xl border-4 text-base' : 'rounded-lg border text-sm'} ${lvl === k ? (kids ? 'border-orange-400 bg-orange-50' : 'border-slate-900 bg-white') : (kids ? 'border-transparent bg-white' : 'border-slate-200 bg-white hover:border-slate-400')}`}>
+                  {L.icon} {L.name} <span className="opacity-50 font-medium">{byLv[k].length}</span>
                 </button>
               ))}
             </div>
@@ -593,15 +782,19 @@ export default function App() {
         </aside>
 
         <section className="min-w-0">
-          <h1 className={`${t.h} mb-4`}>{TABS.find(x => x.id === tab).name}{tab !== 'badges' && <span className="opacity-50 font-medium"> · {topic.name}</span>}</h1>
+          <h1 className={`${t.h} mb-4`}>{TABS.find(x => x.id === tab).name}{tab !== 'badges' && <span className="opacity-50 font-medium"> · {topic.name} · {LEVELS[lvl].name}</span>}</h1>
+          <div key={`${topic.id}-${lvl}`}>{/* đổi chủ đề/cấp thì làm mới trò chơi, tránh chỉ số cũ vượt số từ */}
           {tab === 'cards' && <Flashcards {...props} />}
+          {tab === 'speak' && <SpeechLab {...props} />}
           {tab === 'match' && <WordMatch {...props} />}
           {tab === 'listen' && <ListenPick {...props} />}
           {tab === 'build' && <SentenceBuilder {...props} />}
-          {tab === 'badges' && <Achievements prog={prog} t={t} kids={kids} />}
+          </div>
+          {tab === 'badges' && <Achievements prog={prog} t={t} kids={kids} bookmarks={bookmarks} toggleBookmark={toggleBookmark} />}
         </section>
       </main>
 
+      {open && <Profiles t={t} kids={kids} {...profiles} />}
       {toast && (
         <div role="status" className={`fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pop ${t.card} px-5 py-3 flex items-center gap-3`}>
           <span className="text-3xl" aria-hidden="true">{toast.e}</span>

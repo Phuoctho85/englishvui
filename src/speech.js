@@ -1,0 +1,59 @@
+// Nhận giọng nói: APK dùng SpeechRecognizer của Android (plugin), web dùng Web Speech API, không có thì trả null.
+import { Capacitor } from '@capacitor/core';
+import { SpeechRecognition as Native } from '@capacitor-community/speech-recognition';
+
+const WebSR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
+let webRec = null;
+
+// "Yo-yo!" -> "yo yo"
+export const norm = s => s.toLowerCase().replace(/[^a-z0-9']+/g, ' ').replace(/'/g, '').trim();
+
+// Đúng khi một trong các câu nghe được chứa trọn cụm từ mục tiêu (theo từng từ nguyên vẹn, không ăn "cat" trong "category").
+export const isMatch = (heardList, target) => {
+  const t = norm(target), tSquash = t.replace(/ /g, '');
+  return heardList.some(h => { const n = norm(h); return ` ${n} `.includes(` ${t} `) || n.replace(/ /g, '') === tSquash; });
+};
+
+// 'native' | 'web' | null
+export async function detectEngine() {
+  if (Capacitor.isNativePlatform()) {
+    try { return (await Native.available()).available ? 'native' : null; } catch { return null; }
+  }
+  return WebSR ? 'web' : null;
+}
+
+const fail = code => Object.assign(new Error(code), { code });
+// Mã lỗi trả về: denied (bị từ chối quyền mic), nospeech (không nghe thấy gì), network, error
+const codeOf = msg => /permission|not-allowed|service-not-allowed/i.test(msg) ? 'denied'
+  : /no match|no speech|no-speech|nomatch/i.test(msg) ? 'nospeech'
+  : /network/i.test(msg) ? 'network' : 'error';
+
+// Nghe một lần, trả về danh sách câu máy đoán. onAnalyzing: gọi khi người dùng nói xong (chỉ web báo được).
+export async function listenOnce(engine, onAnalyzing) {
+  if (engine === 'native') {
+    let p = await Native.checkPermissions();
+    if (p.speechRecognition !== 'granted') p = await Native.requestPermissions();
+    if (p.speechRecognition !== 'granted') throw fail('denied');
+    try {
+      const r = await Native.start({ language: 'en-US', maxResults: 5, partialResults: false, popup: false });
+      if (!r.matches?.length) throw fail('nospeech');
+      return r.matches;
+    } catch (e) { throw e.code ? e : fail(codeOf(e.message || '')); }
+  }
+  return new Promise((resolve, reject) => {
+    const rec = new WebSR();
+    rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 5;
+    let done = false;
+    rec.onspeechend = () => onAnalyzing?.();
+    rec.onresult = e => { done = true; resolve(Array.from(e.results[0], a => a.transcript)); };
+    rec.onerror = e => { done = true; reject(fail(codeOf(e.error))); };
+    rec.onend = () => { webRec = null; if (!done) reject(fail('nospeech')); };
+    webRec = rec;
+    rec.start(); // trình duyệt tự hỏi quyền mic; từ chối thì onerror 'not-allowed'
+  });
+}
+
+export function stopListening(engine) {
+  if (engine === 'native') Native.stop().catch(() => {});
+  else webRec?.stop();
+}
