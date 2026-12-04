@@ -14,26 +14,60 @@ export const isMatch = (heardList, target) => {
   return heardList.some(h => { const n = norm(h); return ` ${n} `.includes(` ${t} `) || n.replace(/ /g, '') === tSquash; });
 };
 
-// 'native' | 'web' | null
+// 'native' | 'web' | 'whisper' | null
 export async function detectEngine() {
   if (Capacitor.isNativePlatform()) {
     try { return (await Native.available()).available ? 'native' : null; } catch { return null; }
   }
+  if (localStorage.getItem('ev-asr') === 'whisper' && canWhisper) return 'whisper';
   return WebSR ? 'web' : null;
 }
 
-// Chrome mới có thể nhận giọng nói ngay trên máy (processLocally) sau khi tải gói ngôn ngữ.
-// Dùng khi máy chủ của Google không trả chữ (đã gặp trên Chrome 158: nghe thấy tiếng rồi kết thúc, không kết quả, không lỗi).
-const LOCAL = { langs: ['en-US'], processLocally: true };
-let webLocal = false;
-// 'available' | 'downloadable' | 'downloading' | 'unavailable' | null (trình duyệt không hỗ trợ)
-export async function localPackState() {
-  if (!WebSR?.available) return null;
-  try { const st = await WebSR.available(LOCAL); webLocal = st === 'available'; return st; } catch { return null; }
+// Whisper chạy ngay trong trình duyệt: dùng khi nhận giọng của trình duyệt hỏng (Chrome 158 trên laptop người dùng: nghe thấy tiếng mà không trả chữ) hoặc không có (Firefox).
+// Lần đầu tải mô hình ~40 MB từ huggingface.co, trình duyệt lưu lại cho lần sau.
+export const canWhisper = typeof navigator !== 'undefined' && !!navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined';
+let asr = null;
+// onProgress(0..1) khi đang tải
+export function loadWhisper(onProgress) {
+  if (!asr) {
+    const files = {};
+    asr = import('@huggingface/transformers').then(({ pipeline }) => pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', {
+      progress_callback: e => {
+        if (e.status !== 'progress' || !e.total) return;
+        files[e.file] = [e.loaded, e.total];
+        const v = Object.values(files); onProgress?.(v.reduce((a, x) => a + x[0], 0) / v.reduce((a, x) => a + x[1], 0));
+      },
+    })).then(r => { localStorage.setItem('ev-asr', 'whisper'); return r; }, e => { asr = null; throw e; });
+  }
+  return asr;
 }
-export async function installLocalPack() {
-  try { await WebSR.install(LOCAL); } catch { /* trả trạng thái bên dưới */ }
-  return localPackState();
+
+// Ghi âm đến khi người dùng ngừng nói 0,9 giây (hoặc bấm dừng), trả về âm thanh 16 kHz cho Whisper
+let whisperStop = null;
+async function recordSpeech() {
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { throw fail(/NotAllowed|Security/i.test(e.name) ? 'denied' : 'error'); }
+  const ctx = new AudioContext(), an = ctx.createAnalyser(), buf = new Float32Array(an.fftSize);
+  ctx.createMediaStreamSource(stream).connect(an);
+  const rec = new MediaRecorder(stream), chunks = [];
+  rec.ondataavailable = e => chunks.push(e.data);
+  let spoke = false;
+  await new Promise(resolve => {
+    const t0 = Date.now(); let loud = t0;
+    const tick = setInterval(() => {
+      an.getFloatTimeDomainData(buf);
+      const rms = Math.sqrt(buf.reduce((a, x) => a + x * x, 0) / buf.length), now = Date.now();
+      if (rms > 0.02) { spoke = true; loud = now; }
+      if ((spoke && now - loud > 900) || (!spoke && now - t0 > 5000) || now - t0 > 8000) whisperStop();
+    }, 100);
+    whisperStop = () => { whisperStop = null; clearInterval(tick); rec.onstop = resolve; rec.stop(); };
+    rec.start();
+  });
+  stream.getTracks().forEach(tr => tr.stop());
+  ctx.close();
+  if (!spoke) throw fail('nospeech');
+  const pcm = new AudioContext({ sampleRate: 16000 });
+  try { return (await pcm.decodeAudioData(await new Blob(chunks).arrayBuffer())).getChannelData(0); } finally { pcm.close(); }
 }
 
 const fail = code => Object.assign(new Error(code), { code });
@@ -45,6 +79,7 @@ const codeOf = msg => /permission|not-allowed|service-not-allowed/i.test(msg) ? 
 // Nghe một lần, trả về danh sách câu máy đoán. onAnalyzing: gọi khi người dùng nói xong (chỉ web báo được).
 // Có trình duyệt (Cốc Cốc, Brave, Opera, hoặc khi không tới được máy chủ Google) không trả kết quả cũng không báo lỗi -> tự dừng sau 15 giây.
 export function listenOnce(engine, onAnalyzing) {
+  if (engine === 'whisper') return listenRaw(engine, onAnalyzing); // tự dừng theo khoảng lặng, không cần hẹn giờ
   let timer;
   const timeout = new Promise((_, reject) => {
     timer = setTimeout(() => { if (engine === 'native') Native.stop().catch(() => {}); else webRec?.abort(); reject(fail('timeout')); }, 15000);
@@ -53,6 +88,14 @@ export function listenOnce(engine, onAnalyzing) {
 }
 
 async function listenRaw(engine, onAnalyzing) {
+  if (engine === 'whisper') {
+    const audio = await recordSpeech();
+    onAnalyzing?.();
+    await new Promise(r => setTimeout(r, 50)); // cho màn hình kịp hiện "Đang phân tích…" trước khi Whisper chiếm máy
+    const text = (await (await loadWhisper())(audio)).text.trim();
+    if (!norm(text)) throw fail('noresult');
+    return [text];
+  }
   if (engine === 'native') {
     let p = await Native.checkPermissions();
     if (p.speechRecognition !== 'granted') p = await Native.requestPermissions();
@@ -66,7 +109,6 @@ async function listenRaw(engine, onAnalyzing) {
   return new Promise((resolve, reject) => {
     const rec = new WebSR();
     rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 5;
-    if (webLocal) rec.processLocally = true;
     let done = false, spoke = false;
     rec.onspeechstart = () => { spoke = true; };
     rec.onspeechend = () => onAnalyzing?.();
@@ -80,5 +122,6 @@ async function listenRaw(engine, onAnalyzing) {
 
 export function stopListening(engine) {
   if (engine === 'native') Native.stop().catch(() => {});
+  else if (engine === 'whisper') whisperStop?.();
   else webRec?.stop();
 }

@@ -4,7 +4,7 @@ import {
   Puzzle, Headphones, Shuffle, Award, Baby, Briefcase, Check, X,
   Sparkles, Gauge, RefreshCw, Star, Download, Mic, MicOff, Bookmark, BookmarkCheck, Loader2, Keyboard, BookOpen
 } from 'lucide-react';
-import { detectEngine, listenOnce, stopListening, isMatch, norm, localPackState, installLocalPack } from './speech';
+import { detectEngine, listenOnce, stopListening, isMatch, norm, canWhisper, loadWhisper } from './speech';
 import { DATA } from './data';
 import { GRAMMAR } from './grammar';
 
@@ -230,8 +230,8 @@ function Flashcards({ words, t, kids, rate, award, bookmarks, toggleBookmark, re
 // Lý do lỗi hiện cho người học, theo mã lỗi từ speech.js
 const SPEECH_ERR = {
   denied: 'App chưa được dùng micro. Điện thoại: Cài đặt → Ứng dụng → EnglishVui → Quyền → Micro. Máy tính: bấm biểu tượng ổ khóa cạnh thanh địa chỉ → cho phép Micro. Hoặc chuyển sang gõ từ bên dưới.',
-  noresult: 'Máy nghe thấy tiếng nhưng không nhận ra chữ: máy chủ nhận giọng nói không trả kết quả. Thử tải gói nhận giọng nói bên dưới, hoặc chuyển sang gõ từ.',
-  timeout: 'Dịch vụ nhận giọng nói không trả kết quả. Trên Chrome: bấm tải gói nhận giọng nói bên dưới (nếu có). Trình duyệt khác: dùng Chrome hoặc Edge. Hoặc chuyển sang gõ từ.',
+  noresult: 'Máy nghe thấy tiếng nhưng không nhận ra chữ: máy chủ nhận giọng nói không trả kết quả. Thử dùng bộ nhận giọng Whisper bên dưới, hoặc chuyển sang gõ từ.',
+  timeout: 'Dịch vụ nhận giọng nói không trả kết quả. Bấm dùng bộ nhận giọng Whisper bên dưới (chạy ngay trên máy), dùng Edge, hoặc chuyển sang gõ từ.',
   nospeech: 'Chưa nghe thấy gì. Bấm micro rồi đọc to, rõ hơn nhé.',
   network: 'Mất mạng: máy cần Internet để nhận giọng nói. Thử lại hoặc chuyển sang gõ từ.',
   error: 'Không nhận được giọng nói. Thử lại hoặc chuyển sang gõ từ.',
@@ -247,11 +247,16 @@ function SpeechLab({ words, t, kids, rate, award, celebrate }) {
   const [typed, setTyped] = useState('');
   const [bonus, setBonus] = useState(0);
   const scored = useRef(new Set()); // mỗi từ chỉ cộng XP một lần
-  const [pack, setPack] = useState(null); // gói nhận giọng nói trên máy của Chrome: 'downloadable' | 'downloading' | 'available' | ...
+  const [wload, setWload] = useState(null); // tiến độ tải Whisper 0..1, 'err' khi tải hỏng
   const w = words[i];
 
-  useEffect(() => { detectEngine().then(e => { setEngine(e); if (e === 'web') localPackState().then(setPack); }); }, []);
-  const getPack = async () => { setPack('downloading'); setPack(await installLocalPack()); setPhase('idle'); };
+  useEffect(() => { detectEngine().then(setEngine); }, []);
+  const useWhisper = async () => {
+    setWload(0);
+    try { await loadWhisper(setWload); setWload(null); setEngine('whisper'); setTyping(false); setPhase('idle'); } catch { setWload('err'); }
+  };
+  // Trên web, khi nhận giọng của trình duyệt lỗi hoặc không có thì mời chuyển sang Whisper
+  const offerWhisper = canWhisper && engine !== undefined && engine !== 'native' && engine !== 'whisper' && (phase === 'fail' || engine === null || wload !== null);
   useEffect(() => { setI(0); }, [words]);
   useEffect(() => { setPhase('idle'); setHeard(''); setTyped(''); }, [w]);
   useEffect(() => () => engine && stopListening(engine), [engine]);
@@ -331,10 +336,13 @@ function SpeechLab({ words, t, kids, rate, award, celebrate }) {
         )}
 
         {phase === 'fail' && <p role="alert" className="w-full mt-1 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm pop">{err}</p>}
-        {!typeMode && ((phase === 'fail' && pack === 'downloadable') || pack === 'downloading') && (
-          <button onClick={getPack} disabled={pack === 'downloading'} className={`${t.btn} inline-flex items-center gap-1`}>
-            {pack === 'downloading' ? <><Loader2 size={18} className="animate-spin" /> Đang tải gói nhận giọng nói…</> : <><Download size={18} /> Tải gói nhận giọng nói tiếng Anh (một lần)</>}
-          </button>
+        {offerWhisper && (
+          <div className="w-full flex flex-col items-center gap-1">
+            <button onClick={useWhisper} disabled={typeof wload === 'number'} className={`${t.btn} inline-flex items-center gap-1`}>
+              {typeof wload === 'number' ? <><Loader2 size={18} className="animate-spin" /> Đang tải Whisper… {Math.round(wload * 100)}%</> : <><Download size={18} /> Dùng bộ nhận giọng Whisper (tải ~40 MB một lần)</>}
+            </button>
+            {wload === 'err' && <p role="alert" className="text-sm text-rose-600">Tải không được. Kiểm tra mạng rồi bấm lại.</p>}
+          </div>
         )}
         {done && (
           <div role="status" className={`mt-1 p-3 rounded-xl w-full pop ${phase === 'ok' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-800 shake'}`}>
